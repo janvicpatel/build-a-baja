@@ -1,0 +1,10 @@
+part: belly-pan
+name: HDPE cockpit pan (NAU 2015)
+version_type: custom_mechanical
+summary: Plastic sheet floor pan. NAU's report calls it the skid plate and doesn't say which part of the floor it covers, so it is listed here and under skid plates.
+specs:
+  material: { value: HDPE sheet, source: nau-2015-frame-report }
+  thickness: { value: 0.125, unit: in, est: true, basis: Not stated. }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+sources: [nau-2015-frame-report]

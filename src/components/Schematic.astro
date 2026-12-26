@@ -1,0 +1,23 @@
+---
+// Our own drawing for a part version. Parts with a detailed isometric scene
+// (src/lib/schematics.js) get that; every other part gets a top-view plan
+// showing where it sits on the car (src/lib/carlayout.js).
+import { loadCatalog, refId } from '../lib/catalog.js';
+import { schematicFor } from '../lib/schematics.js';
+import { drawCar } from '../lib/carlayout.js';
+const { id, small = false } = Astro.props;
+const { versions, parts } = await loadCatalog();
+const v = versions[id];
+const pid = refId(v.part);
+let svg = schematicFor(id, v, pid, parts[pid].name);
+let plan = false;
+if (!svg) {
+  const all = Object.entries(parts).map(([p, d]) => ({
+    id: p, name: d.name, state: p === pid ? 'chosen' : 'context', version: p === pid ? id : undefined,
+    label: p === pid && !small ? d.name : null,
+  }));
+  svg = drawCar(all, { labels: !small, title: `${parts[pid].name} location` });
+  plan = true;
+}
+---
+<figure class:list={['sx', { small, plan }]} set:html={svg} />

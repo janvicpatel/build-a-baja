@@ -1,0 +1,9 @@
+name: "Balance bar"
+primary_subteam: brakes
+subteams: []
+description: "Splits pedal force between the front and rear master cylinders so front/rear bias can be tuned."
+required_in_build: false
+spec_fields:
+  - { key: adjustable, label: "Adjustable from cockpit" }
+  - { key: brand, label: "Brand / model" }
+  - { key: weight, label: "Weight", unit: "lb" }

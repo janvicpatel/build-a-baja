@@ -1,0 +1,10 @@
+part: wiring-harness
+name: Deutsch connectors, separate kill circuit (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Automotive-grade Deutsch connectors throughout, sensors run on CAT5, and the kill circuit kept apart from the main harness.
+specs:
+  connectors: { value: Deutsch (automotive grade), source: colorado-2021-whitepaper }
+  gauge: { value: 18, unit: AWG, est: true, basis: Common for low-current Baja harnesses; not stated. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]

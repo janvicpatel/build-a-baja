@@ -1,0 +1,12 @@
+part: front-rotors
+name: 7.5 in front rotors (Cincinnati 2017)
+version_type: custom_mechanical
+summary: 7.5 in front rotors carried over from the previous car.
+specs:
+  rotor_diameter: { value: 190.5, unit: mm, source: uc-2017-brakes-thesis, note: 7.5 in }
+  weight: { value: 1.75, unit: lb, source: uc-2017-brakes-thesis, note: Each. }
+teams_used:
+  - { team: University of Cincinnati, years: 2017, source: uc-2017-brakes-thesis }
+provides:
+  - { capability: brakes.front, source: uc-2017-brakes-thesis }
+sources: [uc-2017-brakes-thesis]

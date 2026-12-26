@@ -1,0 +1,11 @@
+part: ignition-circuit
+name: Separate kill circuit, switches in parallel (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Engine and kill-switch circuit kept separate from the main harness, with the kill switches wired in parallel so either one grounds the ignition.
+specs:
+  design: { value: Separate engine/kill circuit; kill switches in parallel, source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+requires:
+  - { capability: electrical.kill_switches, source: baja-rules-2027, reason: B.10.3 kill switches ground the ignition. }
+sources: [colorado-2021-whitepaper, baja-rules-2027]

@@ -1,0 +1,9 @@
+name: "Seat and mounts"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "The driver seat and its mounts. Sets driver position for visibility, pedal reach and egress."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: manufacturing, label: "Manufacturing method" }
+  - { key: weight, label: "Weight", unit: "lb" }

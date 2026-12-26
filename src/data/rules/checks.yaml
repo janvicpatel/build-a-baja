@@ -1,0 +1,113 @@
+- id: build-has-rear-brake
+  label: Rear wheels braked
+  kind: build_requires
+  capability: brakes.rear
+  severity: error
+  message: "B.7.1: the hydraulic friction brake system must act on all wheels."
+  source: baja-rules-2027
+- id: build-has-two-circuits
+  label: Two independent brake circuits
+  kind: build_requires
+  capability: brakes.circuits.two_independent
+  severity: error
+  message: "B.7.1.2: the brakes must be split into at least two independent hydraulic circuits."
+  source: baja-rules-2027
+- id: build-has-front-brakes
+  label: Front wheels braked
+  kind: build_requires
+  capability: brakes.front
+  severity: error
+  message: "B.7.1: the hydraulic friction brake system must act on all wheels."
+  source: baja-rules-2027
+- id: build-has-cvt-secondary
+  label: CVT secondary present
+  kind: build_requires
+  capability: cvt.secondary
+  severity: error
+  message: Pick a CVT that includes a secondary, or add a secondary (not catalogued yet).
+  guess: true
+- id: build-has-cvt-guard
+  label: CVT guarded
+  kind: build_requires
+  capability: drivetrain.cvt_guard
+  severity: error
+  message: "B.9.2: belt drives need an HROE guard of at least 1.5 mm steel or 3.0 mm aluminum."
+  source: baja-rules-2027
+- id: build-has-rule-fuel-tank
+  label: Rule fuel tank
+  kind: build_requires
+  capability: drivetrain.fuel_tank
+  severity: error
+  message: "B.6.5: the only permitted fuel tank is the Pyrotect SFC1000."
+  source: baja-rules-2027
+- id: build-has-brake-light
+  label: Approved brake light
+  kind: build_requires
+  capability: electrical.brake_light
+  severity: error
+  message: "B.10.4.1: every car needs a brake light from the approved list."
+  source: baja-rules-2027
+- id: build-has-kill-switches
+  label: Two kill switches
+  kind: build_requires
+  capability: electrical.kill_switches
+  severity: error
+  message: "B.10.3: at least two approved engine kill switches."
+  source: baja-rules-2027
+- id: build-has-battery
+  label: Battery
+  kind: build_requires
+  capability: electrical.battery
+  severity: error
+  message: "Article 10: a battery is part of the minimum electrical system."
+  source: baja-rules-2027
+- id: build-has-transponder
+  label: Transponder
+  kind: build_requires
+  capability: electrical.transponder
+  severity: error
+  message: "B.13.2: every car must carry a MYLAPS transponder."
+  source: baja-rules-2027
+- id: build-has-legal-seat
+  label: Rule-legal seat
+  kind: build_requires
+  capability: ergo.seat
+  severity: error
+  message: "B.4.5: seats must be a rigid metal or composite shell; sling or suspension seats are prohibited."
+  source: baja-rules-2027
+- id: build-has-firewall
+  label: Metal firewall
+  kind: build_requires
+  capability: ergo.firewall
+  severity: error
+  message: "B.8.3: a metal firewall at least 0.50 mm thick is required."
+  source: baja-rules-2027
+- id: build-has-harness
+  label: Certified harness
+  kind: build_requires
+  capability: ergo.harness
+  severity: error
+  message: "B.4.2: a certified 5-point or better harness is required."
+  source: baja-rules-2027
+- id: build-has-extinguisher-mount
+  label: Extinguisher bracket
+  kind: build_requires
+  capability: ergo.extinguisher_mount
+  severity: error
+  message: "B.8.8.3: only four bracket models are allowed."
+  source: baja-rules-2027
+- id: overall-low-ratio
+  label: Overall launch ratio
+  kind: numeric
+  product_of: [primary-cvt.ratio_range.max, gearbox.reduction]
+  target:
+    value: { min: 30, max: 45 }
+    unit: ":1"
+    est: true
+    basis: >
+      Placeholder band around UC Davis 2020 (3.9 x 10 = 39:1). Not from a
+      source. Replace with a value computed from tire size, car weight and
+      engine torque.
+  severity: warning
+  message: Launch gearing (CVT launch ratio x gearbox reduction) is outside the usual range.
+  guess: true

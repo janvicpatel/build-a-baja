@@ -1,0 +1,9 @@
+name: "Front A-arms"
+primary_subteam: suspension-steering
+subteams: [frame]
+description: "Upper and lower control arms at each front wheel."
+required_in_build: true
+spec_fields:
+  - { key: travel, label: "Wheel travel", unit: "in" }
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

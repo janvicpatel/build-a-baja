@@ -1,0 +1,12 @@
+part: knuckles
+name: Two-piece 6061-T6 knuckle (Oklahoma State 2024)
+version_type: custom_mechanical
+summary: CNC-milled base plus upper upright, bolted, dowel-pinned and TIG welded. FEA safety factor above 3.
+specs:
+  material: { value: 6061-T6 aluminum, source: osu-2024-front-suspension }
+  manufacturing: { value: "CNC milled, two pieces, bolted, dowel-pinned and TIG welded", source: osu-2024-front-suspension }
+teams_used:
+  - { team: Oklahoma State University, years: 2023-2024, source: osu-2024-front-suspension }
+provides:
+  - { capability: steering.knuckle.arm, guess: true, reason: Front knuckle; steering arm not described. }
+sources: [osu-2024-front-suspension]

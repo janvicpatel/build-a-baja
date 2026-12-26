@@ -1,0 +1,16 @@
+part: brake-light
+name: Command Electronics 003-6018R (brake + reverse)
+version_type: off_the_shelf
+summary: Approved Command Electronics light. The rules allow an approved dual-function light to serve as the reverse light too, mounted at 1000 mm for the brake function.
+specs:
+  light: { value: Command Electronics 003-6018R, source: baja-rules-2027, note: B.10.4.1.1 }
+  switch_type: { value: Pressure switch per circuit plus reverse switch, source: baja-rules-2027 }
+provides:
+  - { capability: electrical.brake_light, source: baja-rules-2027 }
+  - { capability: electrical.reverse_light, guess: true, reason: Rules allow approved dual-function lights as the reverse light; we haven't confirmed this one is dual-function. }
+requires:
+  - { capability: brakes.circuits.two_independent, source: baja-rules-2027 }
+  - { capability: electrical.battery, source: baja-rules-2027 }
+sources: [baja-rules-2027]
+open_questions:
+  - Is the Command 003-6018R dual-function? Grote 54702/54682/54672 are.

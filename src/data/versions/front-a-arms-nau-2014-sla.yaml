@@ -1,0 +1,16 @@
+part: front-a-arms
+name: Short-long A-arms, 12.1 / 14.5 in (NAU 2014)
+version_type: custom_mechanical
+summary: Unequal-length double A-arm with a 12.125 in upper and 14.5 in lower arm on a 20 in wide frame, with Synergy uniball joints.
+specs:
+  travel: { value: 11, unit: in, source: nau-2014-team19-suspension, note: About 7 in bump plus 4 in droop. }
+  material: { value: 4130 steel, est: true, basis: Rear arms are 4130 in the same report; front arm material not stated. }
+cost:
+  value: { amount: 1440.33, currency: USD, year: 2014 }
+  source: nau-2014-team19-suspension
+  note: Whole front suspension and brakes package at sponsorship prices ($2,529.33 retail).
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+provides:
+  - { capability: susp.front.double_a_arm, source: nau-2014-team19-suspension }
+sources: [nau-2014-team19-suspension]

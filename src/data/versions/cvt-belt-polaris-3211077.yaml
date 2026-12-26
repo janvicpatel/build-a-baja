@@ -1,0 +1,9 @@
+part: cvt-belt
+name: Polaris belt 3211077 (or EBS 3211091)
+version_type: oem_donor
+summary: Polaris-recommended belt for the P90 clutches. A long-life EBS belt 3211091 is also listed.
+specs:
+  part_number: { value: 3211077 (regular); 3211091 (Long Life EBS), source: polaris-baja-faq }
+requires:
+  - { capability: cvt.family.polaris, source: polaris-baja-faq }
+sources: [polaris-baja-faq]

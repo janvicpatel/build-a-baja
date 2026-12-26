@@ -1,0 +1,9 @@
+name: "Firewall"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "Panel between the driver and the engine and fuel, required to be continuous."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: thickness, label: "Thickness", unit: "in" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,8 @@
+part: roll-cage-primary
+name: Docol R8 tube (rule-approved alternative)
+version_type: generic_pattern
+summary: High-strength steel tube the rules allow without the carbon-content requirement, as long as size and bending equivalence are met. Not meant to be heat treated after welding.
+specs:
+  material: { value: Docol R8, source: baja-rules-2027, note: B.3.2.16 }
+  tube: { value: Sized to meet Kb >= 2620 Nm2 and Sb >= 374 Nm, source: baja-rules-2027 }
+sources: [baja-rules-2027]

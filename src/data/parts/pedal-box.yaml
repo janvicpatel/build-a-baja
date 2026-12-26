@@ -1,0 +1,10 @@
+name: "Pedal box"
+primary_subteam: brakes
+subteams: [ergo-composites]
+description: "Brake (and throttle) pedals and their mounting box. Sets the pedal ratio and adjusts for driver size."
+required_in_build: true
+spec_fields:
+  - { key: pedal_ratio, label: "Pedal ratio", unit: ":1" }
+  - { key: adjustment, label: "Adjustment range", unit: "in" }
+  - { key: weight, label: "Weight", unit: "lb" }
+  - { key: material, label: "Material" }

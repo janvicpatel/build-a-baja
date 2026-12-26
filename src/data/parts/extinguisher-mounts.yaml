@@ -1,0 +1,8 @@
+name: "Fire extinguisher mounts"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "Quick-release mounts for the required fire extinguishers."
+required_in_build: true
+spec_fields:
+  - { key: count, label: "Count" }
+  - { key: material, label: "Material" }

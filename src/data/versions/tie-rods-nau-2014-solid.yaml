@@ -1,0 +1,13 @@
+part: tie-rods
+name: Solid 4130 tie rods with Polaris rod ends (NAU 2014)
+version_type: custom_mechanical
+summary: Solid 4130 rods, about 0.13 mm deflection at 3000 lbf, with Polaris rod ends 7061054.
+specs:
+  material: { value: Solid AISI 4130, source: nau-2014-team19-suspension }
+  size: { value: Not stated, est: true, basis: Report gives load case but not diameter. }
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+requires:
+  - { capability: steering.rack, guess: true }
+  - { capability: steering.knuckle.arm, guess: true }
+sources: [nau-2014-team19-suspension]

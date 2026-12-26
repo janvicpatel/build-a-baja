@@ -1,0 +1,12 @@
+name: Half shafts / CV axles
+primary_subteam: drivetrain
+subteams: [suspension-steering]  # axle angle and plunge depend on suspension travel
+description: >
+  Shafts that carry torque from the gearbox to the wheel hubs while the
+  suspension moves. Usually OEM ATV/UTV CV axles.
+required_in_build: true
+spec_fields:
+  - { key: donor, label: Donor vehicle / model }
+  - { key: power_rating, label: Power rating, unit: hp }
+  - { key: max_angle, label: Max operating angle, unit: deg }
+  - { key: weight, label: Weight each, unit: lb }

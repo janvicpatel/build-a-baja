@@ -1,0 +1,15 @@
+part: seat
+name: Carbon fiber seat, 3.8 lb (ODU 2021)
+version_type: custom_mechanical
+summary: Carbon fabric seat at 65% fiber volume, over 40% lighter than the seat it replaced.
+specs:
+  material: { value: Carbon fiber fabric composite, source: odu-2021-carbon-seat }
+  manufacturing: { value: Composite layup, est: true, basis: Process not described. }
+  weight: { value: 3.8, unit: lb, source: odu-2021-carbon-seat }
+teams_used:
+  - { team: Old Dominion University, years: 2021, source: odu-2021-carbon-seat }
+pros:
+  - { value: Over 40% lighter than the previous seat, source: odu-2021-carbon-seat }
+provides:
+  - { capability: ergo.seat, guess: true, reason: Legal if the shell is at least 2.0 mm and has an SFI 45.2 foam insert. }
+sources: [odu-2021-carbon-seat]

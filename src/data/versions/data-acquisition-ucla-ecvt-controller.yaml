@@ -1,0 +1,23 @@
+part: data-acquisition
+name: Arduino eCVT controller with hall sensors (Bruin Racing Model 19)
+version_type: custom_electronic
+summary: >
+  Arduino Uno running a proportional controller. It reads engine RPM from an
+  analog hall sensor and gearbox RPM from a digital hall sensor, and drives a
+  Thomson Max Jac linear actuator through a Syren motor driver.
+specs:
+  logger: { value: "Arduino Uno controller, Syren motor driver", source: ucla-ecvt-control-github }
+  sensors: { value: "Analog hall (engine RPM), digital hall (gearbox RPM)", source: ucla-ecvt-control-github }
+teams_used:
+  - { team: Bruin Racing Baja (UCLA), years: Model 19, source: ucla-ecvt-control-github }
+pros:
+  - { value: Uses simple P control (Kp = 4 on actuator position), source: ucla-ecvt-control-github }
+cons:
+  - { value: The newer Model 20 moved to an ODrive 3.6 and a BLDC motor, source: ucla-ecvt-control-github }
+provides:
+  - { capability: electrical.cvt_controller, source: ucla-ecvt-control-github }
+  - { capability: electrical.cvt_sensors, source: ucla-ecvt-control-github }
+requires:
+  - { capability: cvt.control.electronic, source: ucla-ecvt-control-github, reason: Only useful with an actuated CVT. }
+  - { capability: electrical.actuator_power, guess: true, reason: The actuator needs its own power. }
+sources: [ucla-ecvt-control-github]

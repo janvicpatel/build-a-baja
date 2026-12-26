@@ -1,0 +1,10 @@
+part: extinguisher-mounts
+name: Drake FIREX-MNT-DAG
+version_type: off_the_shelf
+summary: The other approved bracket family. Extinguisher must be 5BC or better with a dial gauge.
+specs:
+  count: { value: 1, source: baja-rules-2027 }
+  material: { value: Drake bracket (also FIREX-MNT-S-DAG), source: baja-rules-2027, note: B.8.8.3 }
+provides:
+  - { capability: ergo.extinguisher_mount, source: baja-rules-2027 }
+sources: [baja-rules-2027]

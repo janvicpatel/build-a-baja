@@ -1,0 +1,32 @@
+part: front-calipers
+name: Custom two-piece CNC caliper (Cal Poly 2024)
+version_type: custom_mechanical
+summary: >
+  Two-piece CNC-machined caliper that borrows piston seal geometry from a
+  mountain bike caliper. Built because off-the-shelf calipers were either too
+  heavy or too small. Worked in testing and at competition.
+specs:
+  brand: { value: "Cal Poly custom, Shimano 22 mm ceramic pistons", source: calpoly-2024-caliper-cdr }
+  pistons: { value: 2, source: calpoly-2024-caliper-cdr }
+  piston_area:
+    value: 0.59
+    unit: in²
+    est: true
+    basis: "Computed for one 22 mm piston (pi/4 x 22 mm squared). Opposed pistons, so one side's area."
+  weight: { value: 0.62, unit: lb, source: calpoly-2024-caliper-cdr, note: Design limit of 280 g; no measured mass given. }
+materials:
+  - { value: Two 7075-T6 billet halves, source: calpoly-2024-caliper-cdr }
+cost:
+  value: { amount: 220, currency: USD, year: 2024 }
+  source: calpoly-2024-caliper-cdr
+  note: Expected $110 per caliper x 2.
+manufacturing: { value: "Two-piece, CNC machined", source: calpoly-2024-caliper }
+teams_used:
+  - { team: Cal Poly San Luis Obispo, years: 2024, source: calpoly-2024-caliper }
+cons:
+  - { value: Sized for rotors 7 in and smaller, source: calpoly-2024-caliper-cdr }
+pros:
+  - { value: Designed to be lighter than the Wilwood PS-1 the team was using, source: calpoly-2024-caliper-cdr }
+provides:
+  - { capability: brakes.front, source: calpoly-2024-caliper }
+sources: [calpoly-2024-caliper, calpoly-2024-caliper-cdr]

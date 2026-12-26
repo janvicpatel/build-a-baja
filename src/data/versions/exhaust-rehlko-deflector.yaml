@@ -1,0 +1,7 @@
+part: exhaust
+name: OEM muffler with Rehlko deflector 17 730 03 S
+version_type: off_the_shelf
+summary: Stock muffler with the one allowed exhaust deflector to turn the exit.
+specs:
+  type: { value: OEM muffler plus deflector PN 17 730 03 S, source: baja-rules-2027, note: B.2.7.14.2 }
+sources: [baja-rules-2027]

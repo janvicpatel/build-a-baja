@@ -1,0 +1,19 @@
+part: roll-cage-primary
+name: 4130 1.25 x 0.065 in (NAU 2015)
+version_type: custom_mechanical
+summary: A common Baja primary tube size. NAU's finished frame came in at 110 lb, down from about 154 lb in early concepts.
+specs:
+  tube: { value: 1.25 in OD x 0.065 in wall, source: nau-2015-frame-report }
+  material: { value: 4130 chromoly, source: nau-2015-frame-report }
+  weight: { value: 110, unit: lb, source: nau-2015-frame-report, note: Whole frame. }
+cost:
+  value: { amount: 766.65, currency: USD, year: 2015 }
+  source: nau-2015-frame-report
+  note: "Frame materials plus commercial parts (Table 8). The conclusion gives $1,455.68 for the frame and safety equipment."
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report, note: Same size; 121 lb bare frame. }
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team01-frame, note: Same size; 100.3 lb in CAD; $1.67/ft. }
+cons:
+  - { value: "Teams must document carbon content, yield and Kb/Sb calcs for primary material", source: baja-rules-2027, note: B.3.2.16 }
+sources: [nau-2015-frame-report, colorado-2016-design-report, nau-2014-team01-frame, baja-rules-2027]

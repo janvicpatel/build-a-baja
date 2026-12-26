@@ -1,0 +1,10 @@
+name: "Front rotors"
+primary_subteam: brakes
+subteams: [suspension-steering]
+description: "Discs on the front hubs. Diameter is limited by the wheel and sets braking torque."
+required_in_build: true
+spec_fields:
+  - { key: rotor_diameter, label: "Diameter", unit: "mm" }
+  - { key: rotor_thickness, label: "Thickness", unit: "mm" }
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,12 @@
+part: engine-mount
+name: Steel plate welded to the cradle (general example)
+version_type: generic_pattern
+summary: Flat steel plate welded to frame tabs, engine bolted directly to it.
+specs:
+  material: { value: Mild steel plate, est: true, basis: General pattern. }
+  isolation: { value: Hard mounted, est: true, basis: General pattern. }
+cost:
+  value: { amount: 40, currency: USD }
+  est: true
+  basis: Placeholder for plate stock.
+sources: [baja-rules-2027]

@@ -1,0 +1,8 @@
+name: "Brake light and switch"
+primary_subteam: electrical
+subteams: [brakes]
+description: "Rear brake light and the hydraulic pressure switches that turn it on. The rules prohibit mechanical pedal switches."
+required_in_build: true
+spec_fields:
+  - { key: switch_type, label: "Switch type" }
+  - { key: light, label: "Light" }

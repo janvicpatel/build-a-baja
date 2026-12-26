@@ -1,0 +1,11 @@
+part: rear-arms
+name: Linked trailing arm with toe links (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Trailing arm with a heim joint at the front mount, two adjustable toe links per side and integrated aluminum uprights.
+specs:
+  type: { value: "Linked trailing arm, two adjustable toe links per side", source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+provides:
+  - { capability: susp.rear.trailing_arm, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]

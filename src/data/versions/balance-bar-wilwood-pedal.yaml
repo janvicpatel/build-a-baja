@@ -1,0 +1,14 @@
+part: balance-bar
+name: Wilwood pedal-mounted balance bar
+version_type: off_the_shelf
+summary: Balance bar supplied on the Wilwood 340-13831 pedal. Locks with a jam nut, or adjusts from the cockpit with an optional remote cable.
+specs:
+  adjustable: { value: With optional remote cable, source: jegs-wilwood-340-13831 }
+  brand: { value: Wilwood (on pedal 340-13831), source: jegs-wilwood-340-13831 }
+provides:
+  - { capability: brakes.bias.balance_bar, source: jegs-wilwood-340-13831 }
+requires:
+  - { capability: brakes.mc.dual_single, guess: true }
+conflicts:
+  - { capability: brakes.mc.tandem, source: akron-2015-brakes, reason: A tandem cylinder has one pushrod. }
+sources: [jegs-wilwood-340-13831, akron-2015-brakes]

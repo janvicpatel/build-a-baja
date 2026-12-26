@@ -1,0 +1,12 @@
+part: knuckles
+name: 3-axis CNC aluminum uprights (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Steering uprights 3-axis CNC milled in the university shop, with tapped holes for the upper control arm bracket.
+specs:
+  material: { value: Aluminum, est: true, basis: Rear uprights are described as aluminum; front material not stated. }
+  manufacturing: { value: 3-axis CNC milled, source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+provides:
+  - { capability: steering.knuckle.arm, source: colorado-2021-whitepaper, reason: Described as steering uprights. }
+sources: [colorado-2021-whitepaper]

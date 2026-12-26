@@ -1,0 +1,14 @@
+part: brake-lines
+name: Brake lines (Cincinnati 2017)
+version_type: off_the_shelf
+summary: Full set of lines and fittings for a four-wheel outboard system. The thesis gives cost and weight but not the line type.
+specs:
+  line_type: { value: Hard line plus flexible hoses, est: true, basis: Usual setup; the thesis doesn't say. }
+  fitting_standard: { value: -3 AN, est: true, basis: Common size for this kind of system; not stated. }
+  weight: { value: 1, unit: lb, source: uc-2017-brakes-thesis }
+cost:
+  value: { amount: 160, currency: USD, year: 2017 }
+  source: uc-2017-brakes-thesis
+teams_used:
+  - { team: University of Cincinnati, years: 2017, source: uc-2017-brakes-thesis }
+sources: [uc-2017-brakes-thesis]

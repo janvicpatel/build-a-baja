@@ -1,0 +1,12 @@
+part: roll-cage-primary
+name: 1018 steel 1.0 x 0.120 in (rulebook reference size)
+version_type: generic_pattern
+summary: The mild-steel size NAU's 2014 report gives as the rulebook standard that other tubes are compared with. NAU's own budget backup was 1018 in its 4130 tube size (1.25 x 0.065 in), not this one.
+specs:
+  tube: { value: 1.0 in OD x 0.120 in wall, source: nau-2014-team01-frame }
+  material: { value: AISI 1018, source: nau-2014-team01-frame }
+pros:
+  - { value: 1018 costs less than 4130, source: nau-2014-team01-frame }
+cons:
+  - { value: "Must still meet 365 MPa yield and 0.18% carbon with test certs", source: baja-rules-2027, note: B.3.2.16 }
+sources: [nau-2014-team01-frame, baja-rules-2027]

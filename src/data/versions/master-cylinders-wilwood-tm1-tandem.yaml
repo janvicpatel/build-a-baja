@@ -1,0 +1,21 @@
+part: master-cylinders
+name: Wilwood TM-1 tandem (Akron 2015)
+version_type: off_the_shelf
+summary: >
+  One tandem master cylinder feeding both circuits, with a separate reservoir
+  inlet per circuit. Chosen to avoid setting up a balance bar.
+specs:
+  count: { value: 1, source: akron-2015-brakes, note: "Tandem, two pistons in one body." }
+  brand: { value: Wilwood TM-1 tandem, source: akron-2015-brakes }
+teams_used:
+  - { team: University of Akron, years: 2015, source: akron-2015-brakes }
+cons:
+  - { value: "Rules call out tandem systems: a single-circuit failure lengthens pedal travel, which must stay unobstructed", source: baja-rules-2027, note: B.7.1.1 }
+provides:
+  - { capability: brakes.mc.tandem, source: akron-2015-brakes }
+  - { capability: brakes.circuits.two_independent, source: akron-2015-brakes }
+conflicts:
+  - { capability: brakes.bias.balance_bar, source: akron-2015-brakes, reason: The tandem pushes both circuits from one rod. }
+sources: [akron-2015-brakes, baja-rules-2027]
+open_questions:
+  - Bore size for the Akron TM-1?

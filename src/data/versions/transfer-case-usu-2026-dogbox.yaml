@@ -1,0 +1,13 @@
+part: transfer-case
+name: Engageable 4WD dogbox (Utah State 2026)
+version_type: custom_mechanical
+summary: Dog-clutch box that engages drive to the front on demand.
+specs:
+  engagement: { value: "Dog clutch, driver engaged", source: usu-2026-baja }
+teams_used:
+  - { team: Utah State University, years: 2025-2026, source: usu-2026-baja }
+provides:
+  - { capability: drivetrain.4wd.transfer, source: usu-2026-baja }
+requires:
+  - { capability: drivetrain.4wd.front_diff, guess: true }
+sources: [usu-2026-baja]

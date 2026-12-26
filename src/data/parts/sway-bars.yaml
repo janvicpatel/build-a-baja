@@ -1,0 +1,8 @@
+name: "Sway bars"
+primary_subteam: suspension-steering
+subteams: []
+description: "Optional anti-roll bars."
+required_in_build: false
+spec_fields:
+  - { key: diameter, label: "Bar diameter", unit: "in" }
+  - { key: material, label: "Material" }

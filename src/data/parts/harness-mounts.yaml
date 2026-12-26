@@ -1,0 +1,8 @@
+name: "Harness mounting and arm restraints"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "Anchor points for the 5-point harness and the arm restraints."
+required_in_build: true
+spec_fields:
+  - { key: harness, label: "Harness" }
+  - { key: material, label: "Material" }

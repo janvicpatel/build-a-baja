@@ -1,0 +1,33 @@
+---
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Build-a-Baja` : 'Build-a-Baja'}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href={`${base}/styles.css`} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`${base}/`}>Build-a-Baja</a>
+      <nav><a href={`${base}/`}>Catalog</a><a href={`${base}/build/`}>Build a car</a><a href={`${base}/custom/`}>Your designs</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      Every value names its source. <span class="chip est">est.</span> means no source yet.
+      <span class="chip guess">guess</span> marks a rule we inferred rather than read in a source.
+      <section class="disclaimer" aria-labelledby="disclaimer">
+        <h2 id="disclaimer">Disclaimer</h2>
+        <p>Build-a-Baja is an independent project for learning and brainstorming. It is not affiliated with, endorsed by or sponsored by SAE International, or by any team, university or company named here. Names and trademarks belong to their owners.</p>
+        <p>This is not engineering or safety advice, and a build that passes the checks here is not certain to pass technical inspection. Before you design, buy or drive anything, check the current rules at <a href="https://www.bajasae.net/cdsweb/gen/DocumentResources.aspx" target="_blank" rel="noopener">bajasae.net</a>, do your own analysis and testing, and have it reviewed by someone qualified.</p>
+        <p>Specs are summarized from publicly available reports, team pages and product listings. They can be wrong, outdated or specific to one car. Prices are what a source listed at the time or our own estimates, not quotes or offers. This site sells nothing.</p>
+        <p>Original reports, photos and drawings belong to their authors. We link to them and credit them, and do not host copies. The drawings here are our own simplified illustrations and are not to scale. If something of yours is credited wrongly or should not be here, <a href="https://github.com/janvicpatel/build-a-baja/issues" target="_blank" rel="noopener">open an issue</a> and we will correct or remove it.</p>
+      </section>
+    </footer>
+  </body>
+</html>

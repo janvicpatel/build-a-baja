@@ -1,0 +1,13 @@
+part: secondary-cvt
+name: Gaged GX9 secondary
+version_type: off_the_shelf_tuned
+summary: Driven pulley of the Gaged GX9 set. UC Davis lists both GX9 pulleys.
+specs:
+  helix: { value: Not published, est: true, basis: Tuned in-house by teams; no public figure found. }
+teams_used:
+  - { team: UC Davis, years: 2019-2020, source: ucdavis-2020-drivetrain-report }
+  - { team: Utah State University, years: 2024, source: usu-2024-baja, note: Gaged clutches; couldn't be tuned at competition. }
+provides:
+  - { capability: cvt.secondary, source: ucdavis-2020-drivetrain-report }
+  - { capability: cvt.family.gaged, source: ucdavis-2020-drivetrain-report }
+sources: [ucdavis-2020-drivetrain-report, usu-2024-baja]

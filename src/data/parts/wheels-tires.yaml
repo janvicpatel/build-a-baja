@@ -1,0 +1,9 @@
+name: "Wheels and tires"
+primary_subteam: suspension-steering
+subteams: []
+description: "Wheel and tire size set ground clearance, gearing and how big the brakes can be."
+required_in_build: true
+spec_fields:
+  - { key: tire_size, label: "Tire size" }
+  - { key: wheel_size, label: "Wheel size", unit: "in" }
+  - { key: weight, label: "Weight", unit: "lb" }

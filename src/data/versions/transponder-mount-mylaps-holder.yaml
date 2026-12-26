@@ -1,0 +1,9 @@
+part: transponder-mount
+name: MYLAPS holder on a frame tab
+version_type: generic_pattern
+summary: Transponder maker's own clip-in holder bolted to a welded frame tab, so the unit can come off for charging.
+specs:
+  material: { value: Plastic holder on steel tab, est: true, basis: General pattern. }
+provides:
+  - { capability: electrical.transponder, source: baja-rules-2027 }
+sources: [baja-rules-2027]

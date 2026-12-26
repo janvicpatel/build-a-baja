@@ -1,0 +1,9 @@
+name: "Shocks and springs"
+primary_subteam: suspension-steering
+subteams: []
+description: "Dampers and springs at each corner. Often air or coilover shocks from Fox or Elka."
+required_in_build: true
+spec_fields:
+  - { key: brand, label: "Brand / model" }
+  - { key: travel, label: "Shock travel", unit: "in" }
+  - { key: spring_rate, label: "Spring rate", unit: "lb/in" }

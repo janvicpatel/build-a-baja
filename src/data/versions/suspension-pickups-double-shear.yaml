@@ -1,0 +1,8 @@
+part: suspension-pickups
+name: Double-shear clevis tabs (general example)
+version_type: generic_pattern
+summary: Pairs of tabs so each arm bolt is held on both sides. CU Boulder mounts its ball joints in double shear for the same reason.
+specs:
+  style: { value: Double-shear clevis, est: true, basis: General pattern. }
+  material: { value: 4130 plate, est: true, basis: General pattern. }
+sources: [colorado-2016-design-report]

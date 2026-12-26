@@ -1,0 +1,16 @@
+part: driveshaft
+name: Driveshaft with U-joints at both ends (Utah 2025)
+version_type: custom_mechanical
+summary: Tube driveshaft with a U-joint at each end, sized for a 1355 N-m torque case.
+specs:
+  joints: { value: U-joint at each end, source: utah-2025-powertrain-poster }
+teams_used:
+  - { team: University of Utah, years: 2025, source: utah-2025-powertrain-poster }
+cons:
+  - { value: "Shafts over 12 in need two retaining hoops at the 1/3 and 2/3 points", source: baja-rules-2027, note: B.9.2.2.2 }
+provides:
+  - { capability: drivetrain.4wd.driveshaft, source: utah-2025-powertrain-poster }
+requires:
+  - { capability: drivetrain.4wd.transfer, guess: true }
+  - { capability: frame.driveshaft_space, guess: true, reason: Needs a clear path and hoop mounts. }
+sources: [utah-2025-powertrain-poster, baja-rules-2027]

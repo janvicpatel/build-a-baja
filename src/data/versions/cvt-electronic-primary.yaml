@@ -1,0 +1,27 @@
+part: primary-cvt
+name: Electronically controlled primary (UIC)
+version_type: custom_electronic
+summary: >
+  Custom primary clutch moved by an electric linear actuator through a rocker
+  arm and push bar acting on the thrust bearing housing. Paired with an
+  off-the-shelf secondary.
+specs:
+  control: { value: "Electric linear actuator, rocker arm and push bar", source: uic-2023-ecvt }
+manufacturing: { value: "Custom primary, off-the-shelf secondary", source: uic-2023-ecvt }
+teams_used:
+  - { team: University of Illinois Chicago, years: 2023-2024 (planned), source: uic-2023-ecvt }
+pros:
+  - { value: "Ratio can be set by software instead of flyweights and springs", est: true, basis: "General property of actuator control." }
+cons:
+  - { value: Adds electrical parts the rest of the car must support, est: true, basis: Follows from the requires list. }
+provides:
+  - { capability: cvt.primary, source: uic-2023-ecvt }
+  - { capability: cvt.control.electronic, source: uic-2023-ecvt }
+requires:
+  - { capability: cvt.secondary, source: uic-2023-ecvt, reason: Uses an off-the-shelf secondary. }
+  - { capability: electrical.cvt_controller, guess: true, reason: Something must command the actuator. Not described on the UIC page. }
+  - { capability: electrical.cvt_sensors, guess: true, reason: Closed-loop control needs engine and secondary speed. }
+  - { capability: electrical.actuator_power, guess: true, reason: The actuator needs power. }
+sources: [uic-2023-ecvt]
+open_questions:
+  - Which secondary did UIC use, and what ratio range resulted?

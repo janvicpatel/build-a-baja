@@ -1,0 +1,13 @@
+part: brake-light
+name: Polaris 2411099
+version_type: oem_donor
+summary: Approved Polaris brake light, unmodified.
+specs:
+  light: { value: Polaris 2411099, source: baja-rules-2027, note: B.10.4.1.1 }
+  switch_type: { value: Hydraulic pressure switch in each circuit, source: baja-rules-2027 }
+provides:
+  - { capability: electrical.brake_light, source: baja-rules-2027 }
+requires:
+  - { capability: brakes.circuits.two_independent, source: baja-rules-2027 }
+  - { capability: electrical.battery, source: baja-rules-2027 }
+sources: [baja-rules-2027]

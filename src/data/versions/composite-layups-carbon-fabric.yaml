@@ -1,0 +1,11 @@
+part: composite-layups
+name: Carbon fabric at 65% fiber volume (ODU 2021)
+version_type: custom_mechanical
+summary: Carbon fabric layup used for ODU's 3.8 lb seat.
+specs:
+  fiber: { value: "Carbon fiber fabric, 65% volume fraction", source: odu-2021-carbon-seat }
+  resin: { value: Epoxy, est: true, basis: Not stated; usual for carbon. }
+  mold: { value: Not stated, est: true, basis: Not described. }
+teams_used:
+  - { team: Old Dominion University, years: 2021, source: odu-2021-carbon-seat }
+sources: [odu-2021-carbon-seat]

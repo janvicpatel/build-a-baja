@@ -1,0 +1,15 @@
+part: brake-reservoirs
+name: Single dammed reservoir on a tandem (Akron 2015)
+version_type: off_the_shelf
+summary: The tandem master cylinder has one reservoir inlet per circuit. The rules still allow one dammed reservoir serving both circuits.
+specs:
+  type: { value: "Reservoir on tandem master cylinder, separate inlet per circuit", source: akron-2015-brakes }
+teams_used:
+  - { team: University of Akron, years: 2015, source: akron-2015-brakes }
+cons:
+  - { value: "A dammed single reservoir is only 'currently permitted'; rules encourage separate ones", source: baja-rules-2027, note: B.7.1.2 }
+provides:
+  - { capability: brakes.reservoir.integral, source: akron-2015-brakes }
+requires:
+  - { capability: brakes.mc.tandem, source: akron-2015-brakes }
+sources: [akron-2015-brakes, baja-rules-2027]

@@ -1,0 +1,9 @@
+name: "Front driveshaft"
+primary_subteam: drivetrain
+subteams: [frame]
+description: "4WD only. Carries power forward to the front diff through a tunnel in the frame."
+required_in_build: false
+spec_fields:
+  - { key: length, label: "Length", unit: "in" }
+  - { key: joints, label: "Joints" }
+  - { key: weight, label: "Weight", unit: "lb" }

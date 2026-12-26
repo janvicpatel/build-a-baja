@@ -1,0 +1,9 @@
+name: "Wiring harness"
+primary_subteam: electrical
+subteams: []
+description: "Wires, connectors and protection that link every electrical part."
+required_in_build: true
+spec_fields:
+  - { key: connectors, label: "Connector type" }
+  - { key: gauge, label: "Main wire gauge", unit: "AWG" }
+  - { key: weight, label: "Weight", unit: "lb" }

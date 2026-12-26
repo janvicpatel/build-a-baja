@@ -1,0 +1,8 @@
+name: "Transfer case"
+primary_subteam: drivetrain
+subteams: []
+description: "4WD only. Splits power from the gearbox to the front driveshaft, often with a 2WD/4WD engagement."
+required_in_build: false
+spec_fields:
+  - { key: engagement, label: "Engagement" }
+  - { key: weight, label: "Weight", unit: "lb" }

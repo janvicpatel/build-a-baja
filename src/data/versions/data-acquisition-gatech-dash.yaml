@@ -1,0 +1,14 @@
+part: data-acquisition
+name: Driver dash with speed and RPM (Georgia Tech 2021)
+version_type: custom_mechanical
+summary: All-new driver dashboard showing vehicle speed and engine RPM. Anything that feeds the driver goes in the cost report.
+specs:
+  logger: { value: Custom dashboard, source: gatech-2021-4wd }
+  sensors: { value: "Vehicle speed, engine RPM", source: gatech-2021-4wd }
+teams_used:
+  - { team: Georgia Tech, years: 2021, source: gatech-2021-4wd }
+cons:
+  - { value: Driver-facing instruments must be included in the cost report, source: baja-rules-2027, note: B.10.5 }
+requires:
+  - { capability: electrical.battery, guess: true }
+sources: [gatech-2021-4wd, baja-rules-2027]

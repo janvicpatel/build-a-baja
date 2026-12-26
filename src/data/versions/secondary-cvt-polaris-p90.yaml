@@ -1,0 +1,10 @@
+part: secondary-cvt
+name: Polaris P90 driven clutch 1322845
+version_type: oem_donor
+summary: Polaris driven clutch offered to Baja teams, about 9.5 in diameter.
+specs:
+  weight: { value: 9.0, unit: lb, source: polaris-baja-faq, note: '"about 9.0 lbs"' }
+provides:
+  - { capability: cvt.secondary, source: polaris-baja-faq }
+  - { capability: cvt.family.polaris, source: polaris-baja-faq }
+sources: [polaris-baja-faq]

@@ -1,0 +1,11 @@
+part: cvt-belt
+name: Gates 19G3450 (NAU 2024 eCVT)
+version_type: off_the_shelf
+summary: Gates belt used on NAU's 2023-24 custom electronic CVT.
+specs:
+  part_number: { value: Gates 19G3450, source: nau-2024-report1 }
+teams_used:
+  - { team: Northern Arizona University, years: 2023-2024, source: nau-2024-report1 }
+requires:
+  - { capability: cvt.control.electronic, source: nau-2024-report1, reason: Chosen for NAU's custom eCVT. }
+sources: [nau-2024-report1]

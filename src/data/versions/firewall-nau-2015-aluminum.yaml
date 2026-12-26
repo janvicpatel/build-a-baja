@@ -1,0 +1,12 @@
+part: firewall
+name: Aluminum sheet (NAU 2015)
+version_type: custom_mechanical
+summary: Single aluminum sheet firewall.
+specs:
+  material: { value: Aluminum sheet, source: nau-2015-frame-report }
+  thickness: { value: 0.032, unit: in, est: true, basis: Not stated; common sheet size above the minimum. }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+provides:
+  - { capability: ergo.firewall, source: nau-2015-frame-report }
+sources: [nau-2015-frame-report]

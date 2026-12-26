@@ -1,0 +1,9 @@
+name: "Hubs and bearings"
+primary_subteam: suspension-steering
+subteams: [brakes, drivetrain]
+description: "Wheel hubs and bearings. Shared: brakes mount rotors to them and driven hubs accept CV axles."
+required_in_build: true
+spec_fields:
+  - { key: bearing, label: "Bearing" }
+  - { key: accepts_axle, label: "Accepts a driven axle" }
+  - { key: weight, label: "Weight", unit: "lb" }

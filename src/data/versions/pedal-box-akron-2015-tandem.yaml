@@ -1,0 +1,17 @@
+part: pedal-box
+name: L-shaped pedal for a tandem master cylinder (Akron 2015)
+version_type: custom_mechanical
+summary: >
+  Custom L-shaped pedal sized by FEA, pushing a single tandem master cylinder
+  so no balance bar is needed.
+specs:
+  pedal_ratio: { value: 2.67, unit: ":1", source: akron-2015-brakes, note: About 65 lb of driver effort for about 174 lb at the master cylinder. }
+teams_used:
+  - { team: University of Akron, years: 2015, source: akron-2015-brakes }
+pros:
+  - { value: No balance bar to set up, source: akron-2015-brakes }
+cons:
+  - { value: Bias set by a proportioning valve instead of at the pedal, source: akron-2015-brakes, note: The Wilwood adjustable valve can cut rear circuit pressure to as low as 57% of full. }
+requires:
+  - { capability: brakes.mc.tandem, source: akron-2015-brakes }
+sources: [akron-2015-brakes]

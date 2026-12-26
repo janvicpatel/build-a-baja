@@ -1,0 +1,8 @@
+part: belly-pan
+name: Aluminum sheet cockpit pan (general example)
+version_type: generic_pattern
+summary: Solid aluminum sheet over the full cockpit length, bolted on. No expanded or perforated metal.
+specs:
+  material: { value: Aluminum sheet, source: baja-rules-2027, note: B.8.6 allows metal }
+  thickness: { value: 0.063, unit: in, est: true, basis: Common sheet size. }
+sources: [baja-rules-2027]

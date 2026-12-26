@@ -1,0 +1,9 @@
+name: "Reverse mechanism and shifter"
+primary_subteam: drivetrain
+subteams: []
+description: "How the car backs up: a reverse gear in the gearbox, a separate reverse box, or none if the gearbox lacks one."
+required_in_build: true
+spec_fields:
+  - { key: type, label: "Type" }
+  - { key: shifter, label: "Shifter" }
+  - { key: weight, label: "Weight", unit: "lb" }

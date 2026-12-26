@@ -1,0 +1,16 @@
+---
+// One provides / requires / conflicts entry, with its source or a "guess" marker.
+import { loadCatalog, refId } from '../lib/catalog.js';
+const { rule } = Astro.props;
+const { capabilities, sources } = await loadCatalog();
+const caps = rule.anyOf ? rule.anyOf.map(refId) : [refId(rule.capability)];
+const src = rule.source ? sources[refId(rule.source)] : null;
+---
+<li>
+  <span class="cap">{caps.map((c) => capabilities[c]?.label ?? c).join(' or ')}</span>
+  {rule.reason && <span class="muted"> · {rule.reason}</span>}
+  {src && (src.url
+    ? <a class="chip" href={src.url} target="_blank" rel="noopener">{src.publisher}{src.year ? ` ${src.year}` : ''}</a>
+    : <span class="chip" title={src.title}>{src.publisher}{src.year ? ` ${src.year}` : ''}</span>)}
+  {rule.guess && <span class="chip guess" title="Our inference, not stated by a source">guess</span>}
+</li>

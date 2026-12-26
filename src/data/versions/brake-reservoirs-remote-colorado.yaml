@@ -1,0 +1,15 @@
+part: brake-reservoirs
+name: Remote reservoirs (CU Boulder 2021)
+version_type: off_the_shelf
+summary: One remote reservoir per circuit, mounted off the master cylinders. Freed space on the pedal box.
+specs:
+  type: { value: "Remote, one per circuit", source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+pros:
+  - { value: "Rules encourage a physically separate reservoir per circuit", source: baja-rules-2027, note: B.7.1.2 }
+provides:
+  - { capability: brakes.reservoir.remote, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper, baja-rules-2027]
+open_questions:
+  - Reservoir volume and brand?

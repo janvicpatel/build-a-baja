@@ -1,0 +1,21 @@
+part: balance-bar
+name: Custom pedal with kit bias bar housing
+version_type: generic_pattern
+summary: >
+  Team-built pedal using the kit-provided bias bar spherical bearing housing
+  (or a copy with the same dimensions), as the 2027 rules require for custom
+  pedals.
+specs:
+  adjustable: { value: Fixed (adjust in the pits), est: true, basis: Common setup; not from a source. }
+  brand: { value: Kit-provided bearing housing, source: baja-rules-2027, note: B.7.1.1 }
+pros:
+  - { value: Matches the rule-required housing dimensions by design, source: baja-rules-2027 }
+cons:
+  - { value: "Teams must document pedal and bias bar travel in failure modes", source: baja-rules-2027, note: B.7.1.1 }
+provides:
+  - { capability: brakes.bias.balance_bar, source: baja-rules-2027 }
+requires:
+  - { capability: brakes.mc.dual_single, guess: true }
+conflicts:
+  - { capability: brakes.mc.tandem, source: akron-2015-brakes, reason: A tandem cylinder has one pushrod. }
+sources: [baja-rules-2027, akron-2015-brakes]

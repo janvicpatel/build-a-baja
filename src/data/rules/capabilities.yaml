@@ -1,0 +1,216 @@
+# Rule vocabulary. Versions list these ids under provides / requires / conflicts.
+# Naming: <area>.<thing>[.<qualifier>]
+- id: cvt.primary
+  label: CVT primary
+  subteam: drivetrain
+  description: A drive pulley is in the build.
+- id: cvt.secondary
+  label: CVT secondary
+  subteam: drivetrain
+  description: A driven pulley is in the build. Commercial pairs provide both.
+- id: cvt.control.electronic
+  label: Electronically controlled CVT
+  subteam: drivetrain
+  description: CVT ratio is set by an actuator rather than only by flyweights.
+- id: electrical.cvt_controller
+  label: CVT controller
+  subteam: electrical
+  description: A microcontroller or ECU that commands the CVT actuator.
+- id: electrical.cvt_sensors
+  label: CVT speed sensors
+  subteam: electrical
+  description: Engine and secondary speed sensing for closed-loop CVT control.
+- id: electrical.actuator_power
+  label: Actuator power supply
+  subteam: electrical
+  description: Battery and wiring sized for the CVT actuator.
+- id: gearbox.output.rear
+  label: Rear axle output
+  subteam: drivetrain
+  description: Gearbox drives the rear half shafts.
+- id: gearbox.reverse
+  label: Reverse gear
+  subteam: drivetrain
+  description: Gearbox provides reverse.
+- id: gearbox.brake_mount.final_drive
+  label: Brake mount on final drive
+  subteam: drivetrain
+  description: >
+    The gearbox output (after the last reduction stage) can carry a rotor.
+    Needed for an inboard rear brake.
+- id: gearbox.brake_mount.intermediate
+  label: Brake mount before final drive only
+  subteam: drivetrain
+  description: >
+    The only place to mount a rotor is ahead of a further reduction stage
+    (for example before a chain final drive). Rules prohibit braking there.
+- id: axle.rear.cv
+  label: Rear CV half shafts
+  subteam: drivetrain
+  description: Rear wheels are driven through CV-jointed half shafts.
+- id: brakes.rear
+  label: Rear wheels braked
+  subteam: brakes
+  description: Some rear brake setup is present.
+- id: brakes.rear.inboard_single
+  label: Single inboard rear rotor
+  subteam: brakes
+  description: One rotor on the gearbox output brakes both rear wheels through the half shafts.
+- id: brakes.rear.outboard
+  label: Outboard rear rotors
+  subteam: brakes
+  description: A rotor and caliper at each rear wheel.
+- id: hubs.rear.rotor_mount
+  label: Rear hubs with rotor mount
+  subteam: suspension-steering
+  description: Rear hubs and knuckles carry a rotor and caliper bracket.
+- id: brakes.caliper_count.rear_1
+  label: One rear caliper
+  subteam: brakes
+  description: Used by the master cylinder and pedal-ratio sizing (later).
+- id: brakes.caliper_count.rear_2
+  label: Two rear calipers
+  subteam: brakes
+  description: Used by the master cylinder and pedal-ratio sizing (later).
+
+# ---- Brakes (added Dec 17, round 2) ----
+- id: brakes.circuits.two_independent
+  label: Two independent hydraulic circuits
+  subteam: brakes
+  description: A leak anywhere in one circuit still leaves braking on at least two wheels (2027 rules B.7.1.2).
+- id: brakes.mc.dual_single
+  label: Two single master cylinders
+  subteam: brakes
+  description: One master cylinder per circuit, pushed by a balance bar.
+- id: brakes.mc.tandem
+  label: Tandem master cylinder
+  subteam: brakes
+  description: One master cylinder body with two pistons, one per circuit. No balance bar.
+- id: brakes.bias.balance_bar
+  label: Balance bar
+  subteam: brakes
+  description: A bar on the pedal that splits force between two master cylinders and sets front/rear bias.
+- id: brakes.reservoir.remote
+  label: Remote reservoirs
+  subteam: brakes
+  description: Fluid reservoirs mounted away from the master cylinders and joined by hoses.
+- id: brakes.reservoir.integral
+  label: Integral reservoirs
+  subteam: brakes
+  description: Reservoirs built onto the master cylinders.
+- id: brakes.front
+  label: Front wheels braked
+  subteam: brakes
+  description: Front calipers and rotors are present.
+
+# ---- Suspension-Steering (added Dec 17, round 2) ----
+- id: susp.front.double_a_arm
+  label: Front double A-arm
+  subteam: suspension-steering
+  description: Upper and lower front control arms.
+- id: susp.rear.trailing_arm
+  label: Rear trailing or semi-trailing arm
+  subteam: suspension-steering
+  description: Rear wheel located by a trailing arm, often with toe or camber links.
+- id: susp.rear.multi_link
+  label: Rear 3-link
+  subteam: suspension-steering
+  description: Rear located by a trailing member plus two lateral links.
+- id: susp.shock_mount.coilover
+  label: Coilover shocks
+  subteam: suspension-steering
+  description: Coil spring over damper; needs mounts sized for the spring.
+- id: hubs.front.accepts_axle
+  label: Front hubs accept a driven axle
+  subteam: suspension-steering
+  description: Front hubs are splined for a CV axle. Needed for 4WD.
+- id: steering.rack
+  label: Steering rack
+  subteam: suspension-steering
+  description: A rack and pinion is fitted.
+- id: steering.knuckle.arm
+  label: Knuckle steering arm
+  subteam: suspension-steering
+  description: Knuckles have a steering arm for the tie rods.
+
+# ---- Drivetrain (added Dec 17, round 2) ----
+- id: cvt.family.gaged
+  label: Gaged CVT pair
+  subteam: drivetrain
+  description: Primary and secondary are from the Gaged GX9 matched set.
+- id: cvt.family.cvtech
+  label: CVTech CVT pair
+  subteam: drivetrain
+  description: Primary and secondary are from the CVTech 0600/5600 set.
+- id: cvt.family.polaris
+  label: Polaris P90 CVT pair
+  subteam: drivetrain
+  description: Primary and secondary are Polaris P90 clutches.
+- id: drivetrain.cvt_guard
+  label: CVT guard (HROE compliant)
+  subteam: drivetrain
+  description: Belt drive enclosed by a guard meeting 2027 rules B.9.2.
+- id: drivetrain.fuel_tank
+  label: Rule fuel tank
+  subteam: drivetrain
+  description: The one permitted fuel tank, Pyrotect SFC1000.
+- id: drivetrain.4wd.front_diff
+  label: Front differential
+  subteam: drivetrain
+  description: A front differential is fitted.
+- id: drivetrain.4wd.transfer
+  label: Front output / transfer case
+  subteam: drivetrain
+  description: Something sends power forward to a driveshaft.
+- id: drivetrain.4wd.driveshaft
+  label: Driveshaft to the front
+  subteam: drivetrain
+  description: A longitudinal driveshaft to the front differential.
+- id: frame.driveshaft_space
+  label: Frame space for a driveshaft
+  subteam: frame
+  description: The frame leaves a path and hoop mounts for a driveshaft.
+- id: electrical.reverse_light
+  label: Reverse light
+  subteam: electrical
+  description: Required on any car with a reverse gear (2027 rules B.10.4.2).
+- id: electrical.reverse_alarm
+  label: Reverse alarm
+  subteam: electrical
+  description: Required on any car with a reverse gear (2027 rules B.10.4.3).
+
+# ---- Electrical (added Dec 17, round 2) ----
+- id: electrical.brake_light
+  label: Approved brake light
+  subteam: electrical
+  description: One of the brake lights listed in 2027 rules B.10.4.1.1, switched by hydraulic pressure.
+- id: electrical.kill_switches
+  label: Two approved kill switches
+  subteam: electrical
+  description: At least two kill switches from the B.10.3.2 list, one in the cockpit and one external.
+- id: electrical.battery
+  label: Battery for safety circuits
+  subteam: electrical
+  description: Keeps safety appliances at 11 V or more for the whole endurance race (B.10.1.2).
+- id: electrical.transponder
+  label: MYLAPS transponder mounted
+  subteam: electrical
+  description: A required MYLAPS MX-family transponder is mounted (B.13.2).
+
+# ---- Ergo-Composites (added Dec 17, round 2) ----
+- id: ergo.seat
+  label: Rule-legal seat
+  subteam: ergo-composites
+  description: Rigid metal or composite shell at least 2.0 mm thick with SFI 45.2 foam; no sling or suspension seats (B.4.5).
+- id: ergo.firewall
+  label: Metal firewall
+  subteam: ergo-composites
+  description: Metal firewall at least 0.50 mm thick in the plane of the rear roll hoop (B.8.3).
+- id: ergo.harness
+  label: Certified 5-point harness
+  subteam: ergo-composites
+  description: SFI 16.1, SFI 16.5 or FIA 8853/98 harness with 5 or more points (B.4.2).
+- id: ergo.extinguisher_mount
+  label: Approved extinguisher bracket
+  subteam: ergo-composites
+  description: One of the four bracket models allowed by B.8.8.3.

@@ -1,0 +1,7 @@
+part: tow-points
+name: Front tube + swivel rear tab
+version_type: generic_pattern
+summary: Same front tube, but the rear tab hinges on a graded pin of at least 1/4 in between 0.125 in welded tabs.
+specs:
+  material: { value: Steel, source: baja-rules-2027, note: B.11.3.2 }
+sources: [baja-rules-2027]

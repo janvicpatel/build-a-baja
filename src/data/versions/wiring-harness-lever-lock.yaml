@@ -1,0 +1,10 @@
+part: wiring-harness
+name: Crimp terminals with lever-lock splices (general example)
+version_type: generic_pattern
+summary: Low-cost harness with proper crimp terminals; Wago 221/222 or Ideal In-Sure lever-lock splices are allowed if installed per the maker and kept dry.
+specs:
+  connectors: { value: "Crimp terminals, lever-lock splices", source: baja-rules-2027, note: B.10.2.2 }
+  gauge: { value: 16, unit: AWG, est: true, basis: Placeholder. }
+cons:
+  - { value: "Connectors need reverse-polarity protection or clear marking", source: baja-rules-2027, note: B.10.2.3 }
+sources: [baja-rules-2027]

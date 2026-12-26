@@ -1,0 +1,8 @@
+name: "Kill switches"
+primary_subteam: electrical
+subteams: []
+description: "Cockpit and external kill switches that stop the engine, required by the rules."
+required_in_build: true
+spec_fields:
+  - { key: brand, label: "Brand / model" }
+  - { key: count, label: "Count" }

@@ -1,0 +1,13 @@
+part: steering-rack
+name: Rack with 2:1 quickener (Utah State 2024)
+version_type: custom_mechanical
+summary: Rack and pinion with a 2:1 steering quickener giving 190 deg lock to lock and a 79.4 in outside turning radius.
+specs:
+  brand: { value: Rack plus 2:1 quickener, source: usu-2024-baja }
+teams_used:
+  - { team: Utah State University, years: 2024, source: usu-2024-baja }
+provides:
+  - { capability: steering.rack, source: usu-2024-baja }
+requires:
+  - { capability: steering.knuckle.arm, guess: true }
+sources: [usu-2024-baja]

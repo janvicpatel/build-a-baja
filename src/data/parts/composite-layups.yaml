@@ -1,0 +1,9 @@
+name: "Composite layups and molds"
+primary_subteam: ergo-composites
+subteams: []
+description: "Layup schedules and molds used to make composite parts. Not a part of the car on its own."
+required_in_build: false
+spec_fields:
+  - { key: fiber, label: "Fiber" }
+  - { key: resin, label: "Resin" }
+  - { key: mold, label: "Mold type" }

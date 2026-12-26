@@ -1,0 +1,11 @@
+part: throttle-linkage
+name: Bicycle-style pull cable to Rehlko linkage
+version_type: generic_pattern
+summary: Sheathed pull-only cable from the pedal to the engine's throttle arm, with a solid wide-open stop at the pedal. Rehlko recommends its own throttle connection.
+specs:
+  type: { value: Pull-only (bicycle style) cable, source: baja-rules-2027, note: B.7.2.3 }
+cost:
+  value: { amount: 30, currency: USD }
+  est: true
+  basis: Placeholder for cable and housing.
+sources: [baja-rules-2027]

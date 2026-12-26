@@ -1,0 +1,7 @@
+part: tow-points
+name: Front tube + fixed rear tab
+version_type: generic_pattern
+summary: Front tow tube 1.0 to 1.25 in steel; rear steel tab fully welded along at least 3 in, with a 1.0 to 1.25 in hole.
+specs:
+  material: { value: Steel, source: baja-rules-2027, note: B.11.2 and B.11.3.1 }
+sources: [baja-rules-2027]

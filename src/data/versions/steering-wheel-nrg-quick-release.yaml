@@ -1,0 +1,12 @@
+part: steering-wheel
+name: Aftermarket wheel with NRG SRK-200 quick release (general example)
+version_type: generic_pattern
+summary: Off-the-shelf small-diameter wheel on an SFI-approved ball-bearing quick release hub. Egress time is measured from the driver letting go of the wheel.
+specs:
+  diameter: { value: 10, unit: in, est: true, basis: Typical Baja size; not from a source. }
+  quick_release: { value: "NRG SRK-200 ball bearing, SFI approved", source: nrg-srk-200 }
+cost:
+  value: { amount: 200, currency: USD }
+  est: true
+  basis: Placeholder for wheel plus quick release; listing showed no real price.
+sources: [nrg-srk-200]

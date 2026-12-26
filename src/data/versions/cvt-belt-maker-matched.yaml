@@ -1,0 +1,13 @@
+part: cvt-belt
+name: Belt matched by the CVT maker (Gaged or CVTech)
+version_type: generic_pattern
+summary: The belt the CVT maker specifies for its pulley pair. Part numbers weren't found in public sources.
+specs:
+  part_number: { value: Per CVT maker, est: true, basis: No public part number found for Gaged or CVTech belts. }
+cost:
+  value: { amount: 90, currency: USD }
+  est: true
+  basis: Placeholder for one belt.
+requires:
+  - { anyOf: [cvt.family.gaged, cvt.family.cvtech], guess: true, reason: Only fits the pulley pair it was specified for. }
+sources: [baja-rules-2027]

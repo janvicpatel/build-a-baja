@@ -1,0 +1,17 @@
+part: brake-lines
+name: Stainless braided hoses throughout (general example)
+version_type: generic_pattern
+summary: >
+  Braided stainless hoses from master cylinders to calipers, no hard line.
+  Quick to route around suspension travel. The rules ban plain plastic tubing
+  and require lines that stay above the frame and never go into tension.
+specs:
+  line_type: { value: PTFE-lined stainless braided hose, est: true, basis: "General pattern, not one team's car." }
+  fitting_standard: { value: -3 AN, est: true, basis: Common size for small race brake systems. }
+cost:
+  value: { amount: 150, currency: USD }
+  est: true
+  basis: Placeholder for four to five hoses and fittings.
+cons:
+  - { value: "Must not project below the frame, be pinched, or be loaded in tension at any suspension position", source: baja-rules-2027, note: B.7.1.5 }
+sources: [baja-rules-2027]

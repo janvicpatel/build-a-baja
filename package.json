@@ -1,0 +1,17 @@
+{
+  "name": "build-a-baja",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test test/*.test.js",
+    "check-data": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,14 @@
+part: steering-rack
+name: 12:1 fast rack (CU Boulder 2016)
+version_type: off_the_shelf
+summary: Rack and pinion with a 12:1 steer ratio, full lock each way inside one turn of the wheel.
+specs:
+  brand: { value: Not stated, source: colorado-2016-design-report }
+  ratio: { value: 12, unit: ":1", source: colorado-2016-design-report, note: "Given as steer ratio, not in/rev." }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+provides:
+  - { capability: steering.rack, source: colorado-2016-design-report }
+requires:
+  - { capability: steering.knuckle.arm, guess: true }
+sources: [colorado-2016-design-report]

@@ -1,0 +1,9 @@
+part: composite-layups
+name: Fiberglass wet layup over a foam plug (general example)
+version_type: generic_pattern
+summary: Cheapest composite route. Fiberglass is allowed for seats, body panels and skid plates, but not for CVT guards.
+specs:
+  fiber: { value: Fiberglass cloth, source: baja-rules-2027, note: Allowed for seats (B.4.5.1.1) and panels (B.8.5). }
+  resin: { value: Epoxy or polyester, est: true, basis: General pattern. }
+  mold: { value: Carved foam plug, est: true, basis: General pattern. }
+sources: [baja-rules-2027]

@@ -1,0 +1,23 @@
+part: pedal-box
+name: Wilwood 340-13831 pedal with balance bar (off the shelf)
+version_type: off_the_shelf
+summary: >
+  Bolt-in forged aluminum brake pedal with a built-in balance bar. The pad
+  can be moved sideways for the driver.
+specs:
+  pedal_ratio: { value: 6, unit: ":1", source: jegs-wilwood-340-13831 }
+  weight: { value: 2.85, unit: lb, source: jegs-wilwood-340-13831, note: Listing shows "2.85 PG" with no clear unit. }
+  material: { value: "Aluminum frame, forged I-beam pedal arm", source: jegs-wilwood-340-13831 }
+  adjustment: { value: 0, unit: in, est: true, basis: No fore-aft adjustment listed; only the pad moves sideways. }
+cost:
+  value: { amount: 179.45, currency: USD, year: 2026 }
+  source: jegs-wilwood-340-13831
+pros:
+  - { value: "Balance bar included, with an optional remote bias cable", source: jegs-wilwood-340-13831 }
+cons:
+  - { value: "Rules require the kit-provided bias bar bearing housing or matching dimensions; check this one fits", source: baja-rules-2027, note: B.7.1.1 }
+provides:
+  - { capability: brakes.bias.balance_bar, source: jegs-wilwood-340-13831 }
+requires:
+  - { capability: brakes.mc.dual_single, guess: true, reason: A balance bar pedal pushes two master cylinders. }
+sources: [jegs-wilwood-340-13831, baja-rules-2027]

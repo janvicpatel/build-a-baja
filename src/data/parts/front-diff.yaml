@@ -1,0 +1,10 @@
+name: "Front differential"
+primary_subteam: drivetrain
+subteams: [suspension-steering]
+description: "4WD only. Drives the front axles, often an OEM ATV front diff with a one-way or locking mechanism."
+required_in_build: false
+spec_fields:
+  - { key: donor, label: "Donor / model" }
+  - { key: ratio, label: "Ratio", unit: ":1" }
+  - { key: locking, label: "Locking type" }
+  - { key: weight, label: "Weight", unit: "lb" }

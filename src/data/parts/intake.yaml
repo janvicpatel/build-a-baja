@@ -1,0 +1,8 @@
+name: "Intake"
+primary_subteam: drivetrain
+subteams: []
+description: "Air filter and ducting to the engine, with the air inlet placed to avoid dust and water."
+required_in_build: true
+spec_fields:
+  - { key: filter, label: "Filter" }
+  - { key: location, label: "Inlet location" }

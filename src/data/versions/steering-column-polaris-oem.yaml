@@ -1,0 +1,15 @@
+part: steering-column
+name: Polaris upper/lower shaft 1542766 (NAU 2014)
+version_type: oem_donor
+summary: OEM Polaris steering shaft.
+specs:
+  joints: { value: OEM upper and lower shaft, source: nau-2014-team19-suspension }
+cost:
+  value: { amount: 132.23, currency: USD, year: 2014 }
+  source: nau-2014-team19-suspension
+  note: Retail.
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+requires:
+  - { capability: steering.rack, guess: true }
+sources: [nau-2014-team19-suspension]

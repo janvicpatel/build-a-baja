@@ -1,0 +1,7 @@
+part: head-restraint
+name: 3/4 in pad bolted to the frame
+version_type: generic_pattern
+summary: Padded head restraint at least 3/4 in thick, bolted to the frame. Velcro or glue alone is prohibited.
+specs:
+  material: { value: Foam pad on a metal backing plate, est: true, basis: General pattern; rules set thickness and fastening only. }
+sources: [baja-rules-2027]

@@ -1,0 +1,9 @@
+part: hubs
+name: Custom wheel hubs (Cornell)
+version_type: custom_mechanical
+summary: Cornell's drivetrain subteam designs and machines its own wheel hubs.
+specs:
+  bearing: { value: Not published, est: true, basis: Team site gives no detail. }
+teams_used:
+  - { team: Cornell University, years: current, source: cornell-baja-site }
+sources: [cornell-baja-site]

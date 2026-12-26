@@ -1,0 +1,10 @@
+part: kill-switches
+name: Two Ski-Doo 01-171 switches
+version_type: off_the_shelf
+summary: Approved Ski-Doo kill switch, mechanically fastened (no adhesive).
+specs:
+  brand: { value: Ski-Doo 01-171, source: baja-rules-2027, note: B.10.3.2 }
+  count: { value: 2, source: baja-rules-2027 }
+provides:
+  - { capability: electrical.kill_switches, source: baja-rules-2027 }
+sources: [baja-rules-2027]

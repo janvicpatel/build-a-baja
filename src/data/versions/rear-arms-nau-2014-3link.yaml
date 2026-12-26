@@ -1,0 +1,15 @@
+part: rear-arms
+name: 3-link trailing arm, RZR-style (NAU 2014)
+version_type: custom_mechanical
+summary: 26 in 4130 trailing arm (1.5 in OD x 0.063 in) with solid 1018 lateral links and a cast steel upright, based on the Polaris RZR XP 900.
+specs:
+  type: { value: 3-link trailing arm, source: nau-2014-team19-suspension }
+cost:
+  value: { amount: 1067.67, currency: USD, year: 2014 }
+  source: nau-2014-team19-suspension
+  note: Whole rear suspension at sponsorship prices ($1,868.14 retail).
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+provides:
+  - { capability: susp.rear.multi_link, source: nau-2014-team19-suspension }
+sources: [nau-2014-team19-suspension]

@@ -1,0 +1,7 @@
+name: "Ignition / stop circuit"
+primary_subteam: electrical
+subteams: [drivetrain]
+description: "The circuit that grounds the engine ignition when any kill switch is pressed."
+required_in_build: true
+spec_fields:
+  - { key: design, label: "Design" }

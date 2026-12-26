@@ -1,0 +1,8 @@
+name: "Exhaust"
+primary_subteam: drivetrain
+subteams: []
+description: "Muffler and pipe routed away from the driver and fuel, meeting the noise limit."
+required_in_build: true
+spec_fields:
+  - { key: type, label: "Type" }
+  - { key: weight, label: "Weight", unit: "lb" }

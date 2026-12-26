@@ -1,0 +1,16 @@
+part: front-diff
+name: Custom open front diff (Utah State 2026)
+version_type: custom_mechanical
+summary: Redesigned open front differential, 1.77 lb lighter than the team's previous one, behind an engageable 4WD dogbox.
+specs:
+  locking: { value: Open, source: usu-2026-baja }
+teams_used:
+  - { team: Utah State University, years: 2025-2026, source: usu-2026-baja }
+pros:
+  - { value: 1.77 lb lighter than the previous design, source: usu-2026-baja }
+provides:
+  - { capability: drivetrain.4wd.front_diff, source: usu-2026-baja }
+requires:
+  - { capability: drivetrain.4wd.driveshaft, guess: true }
+  - { capability: hubs.front.accepts_axle, guess: true }
+sources: [usu-2026-baja]

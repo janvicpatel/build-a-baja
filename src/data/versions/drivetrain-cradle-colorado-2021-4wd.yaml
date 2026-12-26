@@ -1,0 +1,11 @@
+part: drivetrain-cradle
+name: 4WD layout with driveshaft path (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Frame laid out for Polaris Sportsman diffs front and rear with a covered driveshaft between them, held by two aluminum hoops.
+specs:
+  tube: { value: Not stated, est: true, basis: Paper doesn't list cradle tubes. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+provides:
+  - { capability: frame.driveshaft_space, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]

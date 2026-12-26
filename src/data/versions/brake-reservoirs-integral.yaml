@@ -1,0 +1,13 @@
+part: brake-reservoirs
+name: Integral reservoirs on the master cylinders (CU Boulder 2020)
+version_type: off_the_shelf
+summary: Reservoirs fixed to each master cylinder. CU Boulder ran 3/4 in Wilwood cylinders this way before switching to remote reservoirs.
+specs:
+  type: { value: Fixed to master cylinder, source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2019-2020, source: colorado-2021-whitepaper }
+cons:
+  - { value: Needed a larger pedal box base plate, source: colorado-2021-whitepaper }
+provides:
+  - { capability: brakes.reservoir.integral, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]

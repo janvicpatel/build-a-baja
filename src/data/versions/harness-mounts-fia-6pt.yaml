@@ -1,0 +1,10 @@
+part: harness-mounts
+name: FIA 8853/98 harness with two anti-sub belts
+version_type: generic_pattern
+summary: FIA-certified harness with 3 in lap belts and two anti-submarine belts. The rule against redirecting anti-sub belts covers 5-point harnesses; 6-point belts follow the maker's instructions.
+specs:
+  harness: { value: "FIA 8853/98, 6-point", source: baja-rules-2027, note: B.4.2.1 and B.4.2.6.4 }
+  material: { value: Steel tabs per B.12.2, source: baja-rules-2027 }
+provides:
+  - { capability: ergo.harness, source: baja-rules-2027 }
+sources: [baja-rules-2027]

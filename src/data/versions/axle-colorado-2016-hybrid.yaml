@@ -1,0 +1,13 @@
+part: cv-axle
+name: Sportsman outer + Neon inner, custom shaft (CU Boulder 2016)
+version_type: custom_mechanical
+summary: Half shaft mixing a Polaris Sportsman 500 outer Rzeppa joint, a Dodge Neon inner tripod joint and a custom center shaft.
+specs:
+  donor: { value: "Polaris Sportsman 500 outer, Dodge Neon inner tripod", source: colorado-2016-design-report }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+provides:
+  - { capability: axle.rear.cv, source: colorado-2016-design-report }
+requires:
+  - { capability: gearbox.output.rear, guess: true }
+sources: [colorado-2016-design-report]

@@ -1,0 +1,16 @@
+---
+// Shows where a value came from: a chip linking to the source, or "est." with its basis.
+import { loadCatalog, refId } from '../lib/catalog.js';
+const { value: sv, plain = false } = Astro.props;
+const { sources } = await loadCatalog();
+const sid = refId(sv?.source);
+const src = sid ? sources[sid] : null;
+const tip = src ? [src.title, sv.locator, sv.note].filter(Boolean).join(' · ') : '';
+---
+{src && src.url && !plain && (
+  <a class="chip" href={src.url} title={tip} target="_blank" rel="noopener">
+    {src.publisher}{src.year ? ` ${src.year}` : ''}
+  </a>
+)}
+{src && (!src.url || plain) && <span class="chip" title={tip}>{src.publisher}{src.year ? ` ${src.year}` : ''}</span>}
+{sv?.est && <span class="chip est" title={sv.basis}>est.</span>}

@@ -1,0 +1,7 @@
+part: bumpers
+name: No separate bumper (frame nose only)
+version_type: generic_pattern
+summary: The front of the roll cage takes hits directly; only the rule tow points are added.
+specs:
+  tube: { value: None, est: true, basis: General pattern. }
+sources: [baja-rules-2027]

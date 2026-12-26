@@ -1,0 +1,12 @@
+part: rear-arms
+name: Long-travel 3-link, 15 in (Utah 2024)
+version_type: custom_mechanical
+summary: 3-link rear with 15 in of travel, 55.9 in track and 13 in ground clearance.
+specs:
+  type: { value: 3-link, source: utah-2024-suspension-poster }
+  travel: { value: 15, unit: in, source: utah-2024-suspension-poster }
+teams_used:
+  - { team: University of Utah, years: 2024, source: utah-2024-suspension-poster }
+provides:
+  - { capability: susp.rear.multi_link, source: utah-2024-suspension-poster }
+sources: [utah-2024-suspension-poster]

@@ -1,0 +1,14 @@
+part: caliper-mounts
+name: Upright mount front, flat gearbox mount rear (Akron 2015)
+version_type: custom_mechanical
+summary: Front calipers bolt to the uprights; the single inboard rear caliper bolts flat to the gearbox with no spacers.
+specs:
+  manufacturing: { value: Front bolts to upright; rear mounts flat to gearbox, source: akron-2015-brakes }
+  material: { value: Aluminum, est: true, basis: Not stated. }
+teams_used:
+  - { team: University of Akron, years: 2015, source: akron-2015-brakes }
+cons:
+  - { value: Front mounting hole location was only fixed late in the design, source: akron-2015-brakes }
+requires:
+  - { capability: brakes.rear.inboard_single, source: akron-2015-brakes, reason: Rear mount is on the gearbox. }
+sources: [akron-2015-brakes]

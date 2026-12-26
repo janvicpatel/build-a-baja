@@ -1,0 +1,8 @@
+part: gussets
+name: Plate gussets at least primary-wall thick (RHO/FBM rule)
+version_type: generic_pattern
+summary: Plate gusset at the roll hoop overhead and front bracing joint, at least as thick as the primary tube wall, with weld length of twice the tube circumference.
+specs:
+  material: { value: Steel plate, source: baja-rules-2027, note: B.3.2.12.1 }
+  thickness: { value: 0.065, unit: in, source: baja-rules-2027, note: Must match or exceed primary wall; 0.065 for 1.25 x 0.065 tube. }
+sources: [baja-rules-2027]

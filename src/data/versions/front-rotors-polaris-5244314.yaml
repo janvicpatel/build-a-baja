@@ -1,0 +1,16 @@
+part: front-rotors
+name: Polaris OEM rotor 5244314 (Cincinnati 2020)
+version_type: oem_donor
+summary: Polaris OEM rotor available through the Polaris Baja program.
+specs:
+  rotor_diameter: { value: 227.3, unit: mm, source: polaris-baja-faq, note: 8.95 in }
+  rotor_thickness: { value: 4.0, unit: mm, source: polaris-baja-faq, note: 0.158 in }
+cost:
+  value: { amount: 78.95, currency: USD, year: 2020 }
+  source: uc-2020-brakes-thesis
+  note: Listed for the RH and LH pair.
+teams_used:
+  - { team: University of Cincinnati, years: 2020, source: uc-2020-brakes-thesis }
+provides:
+  - { capability: brakes.front, source: uc-2020-brakes-thesis }
+sources: [polaris-baja-faq, uc-2020-brakes-thesis]

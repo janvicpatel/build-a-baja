@@ -1,0 +1,12 @@
+part: roll-cage-secondary
+name: 4130 1.0 x 0.035 in (rule minimum)
+version_type: custom_mechanical
+summary: Thinnest legal secondary tube. NAU 2015 used it for side impact and bracing members.
+specs:
+  tube: { value: 1.0 in OD x 0.035 in wall, source: nau-2015-frame-report }
+  material: { value: 4130 chromoly, source: nau-2015-frame-report }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+pros:
+  - { value: "Exactly the B.3.2.3 minimum (1.0 in OD, 0.035 in wall)", source: baja-rules-2027 }
+sources: [nau-2015-frame-report, baja-rules-2027]

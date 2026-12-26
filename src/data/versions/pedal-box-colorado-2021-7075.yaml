@@ -1,0 +1,26 @@
+part: pedal-box
+name: Lightweight 7075 pedal box (CU Boulder 2021)
+version_type: custom_mechanical
+summary: >
+  Redesigned pedal box on a 7075 aluminum base plate, cut from 10.4 lb to
+  6.5 lb. Moving to remote reservoirs is what made the smaller base plate possible.
+specs:
+  pedal_ratio:
+    value: 4.5
+    unit: ":1"
+    source: colorado-2021-whitepaper
+    note: Raised from 4 to 4.5. The caliper-force calculation in the same paper uses 5.5, so check before relying on it.
+  weight: { value: 6.5, unit: lb, source: colorado-2021-whitepaper, note: Down from 10.4 lb the year before. }
+  material: { value: 7075 aluminum base plate, source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+pros:
+  - { value: Front lockup force dropped from 250 lbf to under 150 lbf, source: colorado-2021-whitepaper }
+provides:
+  - { capability: brakes.bias.balance_bar, guess: true, reason: Two single master cylinders on one pedal normally need a balance bar. The paper mentions only a proportioning valve. }
+requires:
+  - { capability: brakes.mc.dual_single, source: colorado-2021-whitepaper, reason: Built around two Tilton master cylinders. }
+  - { capability: brakes.reservoir.remote, source: colorado-2021-whitepaper, reason: Remote reservoirs allowed the smaller base plate. }
+sources: [colorado-2021-whitepaper]
+open_questions:
+  - Is the pedal ratio 4.5 or 5.5? The paper gives both.

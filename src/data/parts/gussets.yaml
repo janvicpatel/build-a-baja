@@ -1,0 +1,8 @@
+name: "Gussets"
+primary_subteam: frame
+subteams: []
+description: "Plates that stiffen tube joints."
+required_in_build: false
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: thickness, label: "Thickness", unit: "in" }

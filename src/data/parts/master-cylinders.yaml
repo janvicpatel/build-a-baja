@@ -1,0 +1,10 @@
+name: "Master cylinders"
+primary_subteam: brakes
+subteams: []
+description: "Turn pedal force into hydraulic pressure. Rules require two independent hydraulic circuits, so most cars run two."
+required_in_build: true
+spec_fields:
+  - { key: bore, label: "Bore diameter", unit: "in" }
+  - { key: count, label: "Count" }
+  - { key: brand, label: "Brand / model" }
+  - { key: weight, label: "Weight", unit: "lb" }

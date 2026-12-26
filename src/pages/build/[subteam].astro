@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCatalog, toClientCatalog, docScore } from '../../lib/catalog.js';
+import { subteamParts } from '../../lib/buildstate.js';
+
+export async function getStaticPaths() {
+  const { subteams } = await loadCatalog();
+  return Object.keys(subteams).map((subteam) => ({ params: { subteam } }));
+}
+
+const { subteam } = Astro.params;
+const cat = await loadCatalog();
+const client = toClientCatalog(cat);
+const team = cat.subteams[subteam];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { pickable, empty } = subteamParts(client, subteam);
+const optionsFor = (pid) =>
+  Object.entries(client.versions).filter(([, v]) => v.part === pid).sort(([, a], [, b]) => docScore(b) - docScore(a));
+---
+<Base title={`Build: ${team.name}`}>
+  <p class="crumbs"><a href={`${base}/build/`}>Build a car</a> /</p>
+  <p class="eyebrow">Step: {team.name}</p>
+  <h1>{team.name}</h1>
+  <p class="lede muted">Choose a version of each part. The drawing updates as you go. Parts marked ⚠ clash with something else in your car. You can still press <b>Done</b> and come back to fix them.</p>
+
+  <div class="build-layout">
+    <div>
+      {pickable.length === 0 && <p class="result warn">No {team.name.toLowerCase()} parts have catalogued versions yet, so there is nothing to choose here. You can press Done.</p>}
+      <form id="picks">
+        {pickable.map(([pid, p]) => (
+          <div class="slot" data-slot={pid}>
+            <label for={pid}>{p.name}{p.required_in_build ? '' : <span class="muted"> · optional</span>}</label>
+            <select id={pid} name={pid}>
+              <option value="">Choose a version…</option>
+              {optionsFor(pid).map(([vid, v]) => <option value={vid}>{v.name}</option>)}
+            </select>
+            <div class="slot-link" data-link={pid}>
+              {optionsFor(pid).map(([vid]) => <a href={`${base}/versions/${vid}/`} data-v={vid} hidden>View this version →</a>)}
+              <a href={`${base}/custom/`} data-v="__custom__" hidden>Open your design →</a>
+            </div>
+          </div>
+        ))}
+      </form>
+      {empty.length > 0 && (
+        <details class="later">
+          <summary>{empty.length} more {team.name.toLowerCase()} part{empty.length === 1 ? '' : 's'} not catalogued yet</summary>
+          <p class="muted">{empty.map(([, p]) => p.name).join(' · ')}</p>
+        </details>
+      )}
+    </div>
+    <div class="build-side">
+      <figure class="car-frame" id="car"></figure>
+      <div id="issues" aria-live="polite"></div>
+      <div class="actions">
+        <a class="btn" id="back" href={`${base}/build/`}>← Back</a>
+        <button class="btn primary" id="done" type="button">Done ✓</button>
+      </div>
+      <p class="muted small" id="done-hint"></p>
+    </div>
+  </div>
+
+  <nav hidden id="teamlinks">{Object.keys(cat.subteams).map((t) => <a data-team={t} href={`${base}/build/${t}/`}>{t}</a>)}</nav>
+  <script id="catalog" type="application/json" set:html={JSON.stringify(client)} />
+  <script id="subteam" type="application/json" set:html={JSON.stringify(subteam)} />
+  <script>
+    import { checkBuild } from '../../lib/configurator.js';
+    import { drawCar } from '../../lib/carlayout.js';
+    import { loadBuild, saveBuild, subteamParts, subteamComplete, issuesFor } from '../../lib/buildstate.js';
+    import { fixFor, stepsHtml, deadEnds } from '../../lib/fixview.js';
+    import { withCustom, isCustom } from '../../lib/custom.js';
+
+    const catalog = withCustom(JSON.parse(document.getElementById('catalog').textContent));
+    const subteam = JSON.parse(document.getElementById('subteam').textContent);
+    const form = document.getElementById('picks');
+    const hub = document.getElementById('back').getAttribute('href');
+    const doneBtn = document.getElementById('done');
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const chip = (id, guess) => {
+      const s = id && catalog.sources[id];
+      const name = s ? `${esc(s.publisher)}${s.year ? ' ' + s.year : ''}` : '';
+      return (s ? (s.url ? `<a class="chip" href="${esc(s.url)}" target="_blank" rel="noopener">${name}</a>` : `<span class="chip">${name}</span>`) : '') +
+        (guess ? '<span class="chip guess">guess</span>' : '');
+    };
+
+    // the user's own designs, in their own group at the end of each dropdown
+    for (const sel of form.querySelectorAll('select')) {
+      const mine = Object.entries(catalog.versions).filter(([id, v]) => v.custom && v.part === sel.id);
+      if (!mine.length) continue;
+      const group = document.createElement('optgroup');
+      group.label = 'Your designs';
+      for (const [id, v] of mine) group.append(new Option(v.name, id));
+      sel.append(group);
+    }
+
+    // mark versions that can't be completed yet, so nobody walks into a dead end
+    const dead = deadEnds(catalog);
+    for (const opt of form.querySelectorAll('option')) {
+      if (dead[opt.value]) { opt.textContent += ' (can’t be completed yet)'; opt.title = dead[opt.value]; }
+    }
+    const teamLink = (t) => document.querySelector(`#teamlinks [data-team="${t}"]`)?.getAttribute('href') ?? hub;
+
+    const state = loadBuild();
+    let focus = null;
+    for (const [pid, vid] of Object.entries(state.picks)) {
+      const sel = form.elements.namedItem(pid);
+      if (sel && catalog.versions[vid]) sel.value = vid;
+    }
+
+    function render() {
+      const picks = { ...state.picks };
+      state.order = (state.order ?? []).filter((id) => picks[id]);
+      for (const sel of form.querySelectorAll('select')) {
+        if (sel.value !== (picks[sel.id] ?? '')) state.order = [...state.order.filter((id) => id !== sel.id), sel.id];
+        if (sel.value) picks[sel.id] = sel.value; else delete picks[sel.id];
+        const link = form.querySelector(`[data-link="${sel.id}"]`);
+        for (const a of link.querySelectorAll('a')) {
+          const custom = a.dataset.v === '__custom__';
+          a.hidden = custom ? !isCustom(sel.value) : a.dataset.v !== sel.value;
+          if (custom && isCustom(sel.value)) a.hash = sel.value;
+        }
+      }
+      state.picks = picks;
+      const complete = subteamComplete(catalog, subteam, picks);
+      if (!complete) delete state.done[subteam];
+      saveBuild(state);
+
+      const r = checkBuild(picks, catalog);
+      const fix = fixFor(catalog, picks, state.order);
+      for (const slot of form.querySelectorAll('[data-slot]')) {
+        const note = fix.notes[slot.dataset.slot] ?? '';
+        slot.classList.toggle('has-error', Boolean(note));
+        let box = slot.querySelector('.slot-error');
+        if (!box) { box = document.createElement('div'); box.className = 'slot-error'; slot.querySelector('select').after(box); }
+        box.innerHTML = note;
+      }
+
+      // drawing: this subteam's parts in colour, the rest faint for orientation
+      const withVersions = new Set(Object.values(catalog.versions).map((v) => v.part));
+      const parts = Object.entries(catalog.parts).map(([id, p]) => {
+        const mine = p.primary_subteam === subteam;
+        const vid = picks[id];
+        const state = !mine ? 'context' : vid ? 'chosen' : withVersions.has(id) ? 'pending' : 'empty';
+        return { id, name: p.name, state, version: vid, versionName: catalog.versions[vid]?.name, label: mine ? p.name : null, problem: mine && fix.problemParts.has(id) };
+      });
+      document.getElementById('car').innerHTML = drawCar(parts, { focus, title: `${subteam} top view` });
+
+      // issues that involve this subteam
+      const { unmet, conflicts } = issuesFor(r, catalog, subteam);
+      const mineSteps = fix.steps.some((st) => catalog.parts[st.part]?.primary_subteam === subteam);
+      const relevant = mineSteps || unmet.length > 0 || conflicts.length > 0;
+      const items = [
+        ...conflicts.map((c) => `<li><b>${esc(c.versionName)}</b> can't be used with <b>${esc(c.withNames.filter((n) => n !== c.versionName).join(', '))}</b>. ${esc(c.reason)}${chip(c.source, c.guess)}</li>`),
+        ...unmet.map((u) => `<li><b>${esc(u.versionName)}</b> needs <b>${esc(u.needsLabel)}</b>. ${esc(u.reason)}${chip(u.source, u.guess)}</li>`),
+      ];
+      document.getElementById('issues').innerHTML = relevant
+        ? `<div class="result bad"><h3>To sort out</h3>` +
+          (fix.found && fix.steps.length ? `<p class="small">Do ${fix.steps.length > 1 ? 'these, in order' : 'this'}:</p>${stepsHtml(fix.steps, catalog, { here: subteam, linkFor: teamLink })}` : '') +
+          (items.length ? `<details${fix.found ? '' : ' open'}><summary class="small">Rules involved</summary><ul>${items.join('')}</ul></details>` : '') +
+          `</div>`
+        : (complete && subteamParts(catalog, subteam).pickable.length ? '<div class="result ok"><h3>No problems in this subteam</h3></div>' : '');
+      doneBtn.disabled = !complete;
+      document.getElementById('done-hint').textContent = complete ? '' : 'Choose a version of every required part to finish this subteam.';
+    }
+
+    form.addEventListener('change', render);
+    form.addEventListener('focusin', (e) => { focus = e.target.id || null; render(); });
+    form.addEventListener('focusout', () => { focus = null; render(); });
+    doneBtn.addEventListener('click', () => {
+      state.done[subteam] = true;
+      saveBuild(state);
+      location.href = hub;
+    });
+    render();
+  </script>
+</Base>

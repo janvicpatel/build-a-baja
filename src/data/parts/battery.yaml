@@ -1,0 +1,9 @@
+name: "Battery and mount"
+primary_subteam: electrical
+subteams: [frame]
+description: "Sealed battery and its retained mount. Size depends on what it must power."
+required_in_build: true
+spec_fields:
+  - { key: chemistry, label: "Chemistry" }
+  - { key: capacity, label: "Capacity", unit: "Ah" }
+  - { key: weight, label: "Weight", unit: "lb" }

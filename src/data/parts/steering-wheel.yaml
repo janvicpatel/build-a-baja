@@ -1,0 +1,8 @@
+name: "Steering wheel and quick release"
+primary_subteam: suspension-steering
+subteams: [ergo-composites]
+description: "Steering wheel and the quick release needed for egress."
+required_in_build: true
+spec_fields:
+  - { key: diameter, label: "Diameter", unit: "in" }
+  - { key: quick_release, label: "Quick release" }

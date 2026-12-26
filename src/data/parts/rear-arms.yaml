@@ -1,0 +1,9 @@
+name: "Rear arms / trailing arms"
+primary_subteam: suspension-steering
+subteams: [frame]
+description: "Rear suspension links, such as a trailing arm with camber links or an H-arm."
+required_in_build: true
+spec_fields:
+  - { key: type, label: "Type" }
+  - { key: travel, label: "Wheel travel", unit: "in" }
+  - { key: weight, label: "Weight", unit: "lb" }

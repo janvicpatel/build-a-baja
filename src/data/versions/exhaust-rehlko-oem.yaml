@@ -1,0 +1,7 @@
+part: exhaust
+name: Rehlko OEM muffler, stock location
+version_type: off_the_shelf
+summary: The engine's own muffler. Relocating the muffler is prohibited and its exit must stay clear.
+specs:
+  type: { value: OEM muffler, source: baja-rules-2027, note: B.2.7.14 }
+sources: [baja-rules-2027]

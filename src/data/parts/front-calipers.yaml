@@ -1,0 +1,10 @@
+name: "Front calipers"
+primary_subteam: brakes
+subteams: [suspension-steering]
+description: "Calipers that clamp the front rotors. Size and mount pattern tie into the knuckle and wheel."
+required_in_build: true
+spec_fields:
+  - { key: pistons, label: "Pistons" }
+  - { key: piston_area, label: "Piston area", unit: "in²" }
+  - { key: brand, label: "Brand / model" }
+  - { key: weight, label: "Weight", unit: "lb" }

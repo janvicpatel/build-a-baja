@@ -1,0 +1,16 @@
+part: cvt-cover
+name: Aluminum and mesh cover with shaft fan (Rochester 2016)
+version_type: custom_mechanical
+summary: Switched from fiberglass to aluminum sheet with side mesh and a fan on the primary shaft. The team expected it to run nearly 30% cooler than a CVT without it.
+specs:
+  material: { value: Aluminum sheet with mesh, source: rochester-2016-cvt-cover }
+  cooling: { value: Fan on primary shaft plus side mesh, source: rochester-2016-cvt-cover }
+teams_used:
+  - { team: University of Rochester, years: 2016-2017, source: rochester-2016-cvt-cover }
+pros:
+  - { value: Expected to lower CVT temperature by nearly 30%, source: rochester-2016-cvt-cover }
+cons:
+  - { value: "Aluminum guard must be at least 3.0 mm (6061-T6 or stronger) to count as HROE", source: baja-rules-2027, note: B.9.2.1 }
+provides:
+  - { capability: drivetrain.cvt_guard, guess: true, reason: Only if the band is 3.0 mm aluminum and vents meet B.9.2.2.1. }
+sources: [rochester-2016-cvt-cover, baja-rules-2027]

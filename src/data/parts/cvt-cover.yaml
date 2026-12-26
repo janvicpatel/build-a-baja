@@ -1,0 +1,10 @@
+name: "CVT cover / enclosure"
+primary_subteam: drivetrain
+subteams: [ergo-composites]
+description: "Guard around the CVT required by the rules. Steel or aluminum, with vents that leave no straight path out."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: manufacturing, label: "Manufacturing method" }
+  - { key: cooling, label: "Cooling" }
+  - { key: weight, label: "Weight", unit: "lb" }

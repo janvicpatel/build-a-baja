@@ -1,0 +1,12 @@
+part: body-panels
+name: 0.060 in haircell ABS, 6 panels (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Cut from 10 polycarbonate panels to 6 haircell ABS panels.
+specs:
+  material: { value: "Haircell ABS, 0.060 in", source: colorado-2021-whitepaper }
+  manufacturing: { value: Cut sheet, est: true, basis: Not described. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+cons:
+  - { value: "Must use quarter-turn or snap fasteners, no zip ties or rivets", source: baja-rules-2027, note: B.8.5 }
+sources: [colorado-2021-whitepaper, baja-rules-2027]

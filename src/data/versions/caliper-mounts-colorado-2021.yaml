@@ -1,0 +1,14 @@
+part: caliper-mounts
+name: Redesigned bolt-on mounts (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Caliper mounts redesigned for a 925 lbf peak caliper friction force, 28% lighter than the previous year.
+specs:
+  material: { value: Aluminum, est: true, basis: The paper doesn't say; the matching uprights are CNC-milled aluminum. }
+  manufacturing: { value: CNC milled, est: true, basis: Uprights were 3-axis CNC milled at CU's ITLL shop; assumed the same for mounts. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+pros:
+  - { value: 28% lighter than the previous design, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]
+open_questions:
+  - Actual mount weight and material?

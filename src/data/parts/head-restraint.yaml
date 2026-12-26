@@ -1,0 +1,8 @@
+name: "Head restraint"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "Padded head restraint behind the driver helmet."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

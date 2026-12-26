@@ -1,0 +1,12 @@
+part: reverse-mechanism
+name: Reverse in an OEM ATV gearbox (NAU 2014)
+version_type: oem_donor
+summary: Reverse comes with the GaoKin ATV gearbox (park, neutral, high, low, reverse).
+specs:
+  type: { value: Gearbox reverse gear, source: nau-2014-team02-report }
+  shifter: { value: OEM gearbox selector, est: true, basis: Not described. }
+requires:
+  - { capability: gearbox.reverse, source: nau-2014-team02-report }
+  - { capability: electrical.reverse_light, source: baja-rules-2027, reason: "B.10.4.2: cars with a reverse gear need a reverse light." }
+  - { capability: electrical.reverse_alarm, source: baja-rules-2027, reason: "B.10.4.3: cars with a reverse gear need a reverse alarm." }
+sources: [nau-2014-team02-report, baja-rules-2027]

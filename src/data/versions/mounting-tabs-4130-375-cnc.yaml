@@ -1,0 +1,10 @@
+part: mounting-tabs
+name: CNC-cut 4130 plate tabs (NAU 2014)
+version_type: custom_mechanical
+summary: Suspension, harness, body panel and firewall tabs CNC cut from 0.375 in 4130 plate. Each suspension tab was checked at 250 lb in a SolidWorks simulation.
+specs:
+  material: { value: 4130 steel (cost table also says 1018), source: nau-2014-team01-frame }
+  thickness: { value: 0.375, unit: in, source: nau-2014-team01-frame }
+teams_used:
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team01-frame }
+sources: [nau-2014-team01-frame]

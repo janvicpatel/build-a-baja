@@ -1,0 +1,19 @@
+part: front-a-arms
+name: 4130 tube A-arms, 1 in x 0.049 (Oklahoma State 2024)
+version_type: custom_mechanical
+summary: Upper and lower A-arms from 1 in OD 4130 tube. Bent sections moved to 0.065 in wall because 0.049 in yielded during bending.
+specs:
+  material: { value: "4130 steel tube, 1 in OD x 0.049 in wall (0.065 in on bent sections)", source: osu-2024-front-suspension }
+cost:
+  value: { amount: 750, currency: USD, year: 2024 }
+  source: osu-2024-front-suspension
+  note: Value of the donated Webco tubing, not the whole arm.
+teams_used:
+  - { team: Oklahoma State University, years: 2023-2024, source: osu-2024-front-suspension }
+cons:
+  - { value: Thin-wall tube yielded when bent, source: osu-2024-front-suspension }
+provides:
+  - { capability: susp.front.double_a_arm, source: osu-2024-front-suspension }
+sources: [osu-2024-front-suspension]
+open_questions:
+  - Wheel travel and arm weight aren't in the report.

@@ -1,0 +1,23 @@
+part: master-cylinders
+name: Two 1/2 in master cylinders (Cincinnati 2017)
+version_type: off_the_shelf
+summary: >
+  Two single master cylinders with a smaller 1/2 in bore (down from 5/8 in)
+  to raise line pressure for the same pedal force.
+specs:
+  bore: { value: 0.5, unit: in, source: uc-2017-brakes-thesis, note: Previous car used 5/8 in. }
+  count: { value: 2, source: uc-2017-brakes-thesis }
+  brand: { value: Not stated, source: uc-2017-brakes-thesis }
+cost:
+  value: { amount: 170, currency: USD, year: 2017 }
+  source: uc-2017-brakes-thesis
+  note: $85 each x 2.
+teams_used:
+  - { team: University of Cincinnati, years: 2017, source: uc-2017-brakes-thesis }
+provides:
+  - { capability: brakes.mc.dual_single, source: uc-2017-brakes-thesis }
+  - { capability: brakes.circuits.two_independent, source: uc-2017-brakes-thesis }
+requires:
+  - { capability: brakes.bias.balance_bar, guess: true, reason: Two single master cylinders are split by a balance bar. }
+  - { anyOf: [brakes.reservoir.remote, brakes.reservoir.integral], guess: true, reason: Reservoir type not stated. }
+sources: [uc-2017-brakes-thesis]

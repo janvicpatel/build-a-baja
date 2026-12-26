@@ -1,0 +1,14 @@
+part: brake-light
+name: Grote 54702 with a pressure switch per circuit
+version_type: off_the_shelf
+summary: Approved Grote 6 in oval LED stop/tail/turn light with built-in back-up light, at least 1000 mm off the ground, triggered by a hydraulic pressure switch in each brake circuit.
+specs:
+  light: { value: Grote 54702, source: baja-rules-2027, note: B.10.4.1.1 }
+  switch_type: { value: Hydraulic pressure switch in each circuit, source: baja-rules-2027, note: B.10.4.1.3 }
+provides:
+  - { capability: electrical.brake_light, source: baja-rules-2027 }
+  - { capability: electrical.reverse_light, source: grote-54702, reason: Stop/tail/turn light with integrated back-up; rules let approved dual-function lights serve as the reverse light (B.10.4.2.1). }
+requires:
+  - { capability: brakes.circuits.two_independent, source: baja-rules-2027, reason: Each independent circuit needs its own pressure switch. }
+  - { capability: electrical.battery, source: baja-rules-2027, reason: Needs 11 V for the whole endurance race. }
+sources: [baja-rules-2027, grote-54702]

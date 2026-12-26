@@ -1,0 +1,26 @@
+part: rear-brake
+name: Single inboard rotor, right side (CU Boulder 2016)
+version_type: custom_mechanical
+summary: >
+  One inboard rear rotor on the right side, on its own hydraulic circuit,
+  with Wilwood PS1 calipers. Front and rear circuits are balanced with a
+  balance bar so all four wheels can lock.
+specs:
+  layout: { value: "Single inboard rotor, right side only", source: colorado-2016-design-report }
+  caliper: { value: "Wilwood PS1, 1.12 in piston bore", source: colorado-2016-design-report }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+pros:
+  - { value: Separate front and rear circuits with a balance bar to tune lockup on all four wheels, source: colorado-2016-design-report }
+provides:
+  - { capability: brakes.rear, source: colorado-2016-design-report }
+  - { capability: brakes.rear.inboard_single, source: colorado-2016-design-report }
+  - { capability: brakes.caliper_count.rear_1, source: colorado-2016-design-report }
+requires:
+  - { capability: gearbox.brake_mount.final_drive, source: baja-rules-2027, reason: "B.7.1.3: brakes on the driven axle must operate through the final drive." }
+  - { capability: axle.rear.cv, source: baja-rules-2027, reason: "B.7.1.3: inboard braking through universal joints is permitted."}
+conflicts:
+  - { capability: gearbox.brake_mount.intermediate, source: baja-rules-2027, reason: "B.7.1.3: braking on a jackshaft through an intermediate reduction stage is prohibited." }
+sources: [colorado-2016-design-report, baja-rules-2027]
+open_questions:
+  - Rotor size and material aren't in the report.

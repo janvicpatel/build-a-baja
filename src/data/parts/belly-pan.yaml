@@ -1,0 +1,9 @@
+name: "Belly pan"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "Floor panel under the cockpit that keeps the driver's feet and body in and debris out. Separate from the skid plate, which guards the engine and gearbox."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: thickness, label: "Thickness", unit: "in" }
+  - { key: weight, label: "Weight", unit: "lb" }

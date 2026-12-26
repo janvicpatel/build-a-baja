@@ -1,0 +1,12 @@
+part: secondary-cvt
+name: CVTech-AAB 5600 driven pulley
+version_type: off_the_shelf
+summary: Driven pulley that pairs with the CVTech 0600 drive.
+specs:
+  helix: { value: Not published, est: true, basis: Not in sources. }
+teams_used:
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team02-report }
+provides:
+  - { capability: cvt.secondary, source: nau-2014-team02-report }
+  - { capability: cvt.family.cvtech, source: nau-2014-team02-report }
+sources: [nau-2014-team02-report]

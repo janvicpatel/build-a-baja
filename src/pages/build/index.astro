@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCatalog, toClientCatalog } from '../../lib/catalog.js';
+const cat = await loadCatalog();
+const client = toClientCatalog(cat);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const teams = Object.entries(cat.subteams).sort(([, a], [, b]) => a.order - b.order);
+---
+<Base title="Build a car">
+  <p class="eyebrow">Configurator</p>
+  <h1>Build a car</h1>
+  <p class="lede muted">Work through each subteam. Pick a version of every part, check the drawing, and press Done. When every subteam has a green check, the whole car appears below.</p>
+
+  <div class="progress"><div class="bar" id="bar"></div><span id="progress-text"></span></div>
+
+  <div class="team-list">
+    {teams.map(([id, t]) => (
+      <a class="team-row" href={`${base}/build/${id}/`} data-team={id}>
+        <span class="swatch" data-color={id}></span>
+        <span class="team-name">{t.name}</span>
+        <span class="team-status" data-status={id}>Not started</span>
+        <span class="team-error" data-error={id} hidden title="Some parts in this subteam clash with others">!</span>
+        <span class="team-arrow" data-arrow={id}>→</span>
+      </a>
+    ))}
+  </div>
+
+  <section id="whole" hidden>
+    <h2>Your car</h2>
+    <div class="build-layout">
+      <figure class="car-frame" id="car"></figure>
+      <div>
+        <div id="summary"></div>
+        <button class="btn" id="reset" type="button">Start over</button>
+      </div>
+    </div>
+  </section>
+  <p class="muted" id="locked">The whole-car drawing unlocks when every subteam is done.</p>
+
+  <nav hidden id="teamlinks">{Object.keys(cat.subteams).map((t) => <a data-team={t} href={`${base}/build/${t}/`}>{t}</a>)}</nav>
+  <script id="catalog" type="application/json" set:html={JSON.stringify(client)} />
+  <script>
+    import { checkBuild } from '../../lib/configurator.js';
+    import { drawCar } from '../../lib/carlayout.js';
+    import { loadBuild, clearBuild, SUBTEAM_COLORS, subteamParts, subteamComplete } from '../../lib/buildstate.js';
+    import { fixFor, stepsHtml } from '../../lib/fixview.js';
+    import { withCustom } from '../../lib/custom.js';
+    const teamLink = (t) => document.querySelector(`#teamlinks [data-team="${t}"]`)?.getAttribute('href');
+
+    const catalog = withCustom(JSON.parse(document.getElementById('catalog').textContent));
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function render() {
+      const state = loadBuild();
+      const teams = Object.keys(catalog.subteams);
+      const r = checkBuild(state.picks, catalog);
+      const fix = fixFor(catalog, state.picks, state.order);
+      const problemCount = (t) => [...fix.problemParts].filter((pid) => catalog.parts[pid]?.primary_subteam === t).length;
+      let done = 0;
+      for (const t of teams) {
+        const { pickable } = subteamParts(catalog, t);
+        const chosen = pickable.filter(([id]) => state.picks[id]).length;
+        const isDone = Boolean(state.done[t]) && subteamComplete(catalog, t, state.picks);
+        if (isDone) done++;
+        document.querySelector(`[data-color="${t}"]`).style.background = SUBTEAM_COLORS[t];
+        const status = document.querySelector(`[data-status="${t}"]`);
+        const row = document.querySelector(`[data-team="${t}"]`);
+        const n = problemCount(t);
+        status.textContent = (isDone ? 'Done' : pickable.length === 0 ? 'Nothing catalogued yet' : chosen ? `${chosen} of ${pickable.length} chosen` : 'Not started') +
+          (n && chosen ? ` · ${n} part${n === 1 ? '' : 's'} to fix` : '');
+        row.classList.toggle('has-error', Boolean(n && chosen));
+        document.querySelector(`[data-error="${t}"]`).hidden = !(n && chosen);
+        row.classList.toggle('is-done', isDone);
+        document.querySelector(`[data-arrow="${t}"]`).textContent = isDone ? '✓' : '→';
+      }
+      document.getElementById('bar').style.width = `${(done / teams.length) * 100}%`;
+      document.getElementById('progress-text').textContent = `${done} of ${teams.length} subteams done`;
+
+      const all = done === teams.length;
+      document.getElementById('whole').hidden = !all;
+      document.getElementById('locked').hidden = all;
+      if (!all) return;
+
+      const withVersions = new Set(Object.values(catalog.versions).map((v) => v.part));
+      const parts = Object.entries(catalog.parts).map(([id, p]) => {
+        const vid = state.picks[id];
+        return {
+          id, name: p.name, version: vid, versionName: catalog.versions[vid]?.name,
+          state: vid ? 'chosen' : withVersions.has(id) ? 'pending' : 'empty',
+          color: SUBTEAM_COLORS[p.primary_subteam], problem: fix.problemParts.has(id),
+        };
+      });
+      document.getElementById('car').innerHTML = drawCar(parts, { labels: false, title: 'Whole car top view' });
+
+      const list = [
+        ...r.conflicts.map((c) => `<li><b>${esc(c.versionName)}</b> can't be used with <b>${esc(c.withNames.filter((n) => n !== c.versionName).join(', '))}</b>.</li>`),
+        ...r.unmet.map((u) => `<li><b>${esc(u.versionName)}</b> needs <b>${esc(u.needsLabel)}</b>.</li>`),
+        ...r.checks.filter((c) => c.status === 'fail').map((c) => `<li>${esc(c.label)}: ${esc(c.message)}</li>`),
+      ];
+      const key = Object.entries(catalog.subteams).sort(([, a], [, b]) => a.order - b.order)
+        .map(([t, s]) => `<li><span class="swatch" style="background:${SUBTEAM_COLORS[t]}"></span>${esc(s.name)}</li>`).join('');
+      document.getElementById('summary').innerHTML =
+        (list.length ? `<div class="result bad"><h3>Still to sort out</h3>` +
+          (fix.found && fix.steps.length ? `<p class="small">Do ${fix.steps.length > 1 ? 'these, in order' : 'this'}:</p>${stepsHtml(fix.steps, catalog, { linkFor: teamLink })}` : '') +
+          `<details${fix.found && fix.steps.length ? '' : ' open'}><summary class="small">Rules involved</summary><ul>${list.join('')}</ul></details></div>`
+          : `<div class="result ok"><h3>Every rule in the catalog passes for this build.</h3></div>`) +
+        `<ul class="team-key">${key}</ul><p class="muted small">Faint dotted parts aren't catalogued yet.</p>`;
+    }
+
+    document.getElementById('reset').addEventListener('click', () => { clearBuild(); render(); });
+    addEventListener('pageshow', render);
+    render();
+  </script>
+</Base>

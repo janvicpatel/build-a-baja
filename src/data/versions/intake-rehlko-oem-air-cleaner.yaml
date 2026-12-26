@@ -1,0 +1,8 @@
+part: intake
+name: Rehlko OEM air cleaner (the only legal option)
+version_type: off_the_shelf
+summary: The 2027 rules require the OEM air cleaner for the PA-CH440-3302 and don't allow moving it, so every car runs this.
+specs:
+  filter: { value: OEM air cleaner for PA-CH440-3302, source: baja-rules-2027, note: B.2.7.11 }
+  location: { value: "Stock, relocation not permitted", source: baja-rules-2027 }
+sources: [baja-rules-2027]

@@ -1,0 +1,15 @@
+part: battery
+name: Sealed lead-acid battery
+version_type: generic_pattern
+summary: Non-spillable sealed lead-acid battery. The only lead-acid type allowed, and it may be charged from the engine alternator.
+specs:
+  chemistry: { value: Sealed lead-acid (non-spillable), source: baja-rules-2027, note: B.10.1.1.6 }
+  capacity: { value: 7, unit: Ah, est: true, basis: Common small 12 V size; must hold 11 V through endurance. }
+  weight: { value: 5, unit: lb, est: true, basis: Typical for a 12 V 7 Ah sealed battery. }
+cost:
+  value: { amount: 25, currency: USD }
+  est: true
+  basis: Placeholder.
+provides:
+  - { capability: electrical.battery, source: baja-rules-2027 }
+sources: [baja-rules-2027]

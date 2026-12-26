@@ -1,0 +1,13 @@
+part: shocks
+name: Fox air shocks
+version_type: off_the_shelf
+summary: Air-sprung Fox shocks with adjustable damping. CU Boulder ran adjustable high- and low-speed bump and rebound; WPI ran a Float 2.0.
+specs:
+  brand: { value: Fox Racing air shocks, source: colorado-2016-design-report, note: "CU Boulder names no model. WPI's report lists a Float 2.0." }
+  spring_rate: { value: Set by air pressure, est: true, basis: "Air spring; rate depends on pressure, so no single number." }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp, note: Float 2.0 }
+pros:
+  - { value: "Spring rate set by air pressure, no spring swaps", source: wpi-2009-mqp }
+sources: [colorado-2016-design-report, wpi-2009-mqp]

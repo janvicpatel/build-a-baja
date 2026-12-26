@@ -1,0 +1,9 @@
+part: mounting-tabs
+name: Sponsor laser-cut tabs (NAU 2024)
+version_type: custom_mechanical
+summary: Integration tabs and mounts laser cut by a sponsor.
+specs:
+  material: { value: Steel, est: true, basis: Not stated. }
+teams_used:
+  - { team: Northern Arizona University, years: 2023-2024, source: nau-2024-frame-poster }
+sources: [nau-2024-frame-poster]

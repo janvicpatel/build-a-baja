@@ -1,0 +1,14 @@
+part: seat
+name: Kirkey aluminum racing seat (CU Boulder 2016)
+version_type: off_the_shelf
+summary: Off-the-shelf aluminum racing seat with foam and leather cover, back set at 21 degrees.
+specs:
+  material: { value: Aluminum, source: colorado-2016-design-report }
+  manufacturing: { value: "Bought (Kirkey), cut down", source: colorado-2016-design-report }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+cons:
+  - { value: All-aluminum seat weighed 10.25 lb in WPI's comparison, source: wpi-2009-mqp }
+provides:
+  - { capability: ergo.seat, source: baja-rules-2027, reason: "Metal shell seats are allowed (B.4.5.1.1)." }
+sources: [colorado-2016-design-report, wpi-2009-mqp, baja-rules-2027]

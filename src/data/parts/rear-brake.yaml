@@ -1,0 +1,14 @@
+name: Rear brake setup
+primary_subteam: brakes
+subteams: [drivetrain]  # an inboard rotor mounts on the gearbox output
+description: >
+  How the rear wheels are braked: either one inboard rotor on the gearbox
+  output, or a rotor and caliper at each rear wheel.
+required_in_build: true
+spec_fields:
+  - { key: layout, label: Layout }
+  - { key: rotor_diameter, label: Rotor diameter, unit: mm }
+  - { key: rotor_thickness, label: Rotor thickness, unit: mm }
+  - { key: rotor_material, label: Rotor material }
+  - { key: caliper, label: Caliper }
+  - { key: weight, label: Weight, unit: lb }

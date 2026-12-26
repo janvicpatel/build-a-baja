@@ -1,0 +1,9 @@
+name: "Caliper mounts"
+primary_subteam: brakes
+subteams: [suspension-steering]
+description: "Brackets that hold the calipers to the knuckles or gearbox at the right offset from the rotor."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: manufacturing, label: "Manufacturing method" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,22 @@
+part: front-calipers
+name: Wilwood GP200 (UC Irvine 2025)
+version_type: off_the_shelf
+summary: Billet two-piston floating caliper for small vehicles. Bleeds from any corner, so one part fits any wheel.
+specs:
+  pistons: { value: 2, source: wilwood-gp200-pr129 }
+  brand: { value: Wilwood GP200, source: wilwood-gp200-pr129 }
+  weight: { value: 0.9, unit: lb, source: wilwood-gp200-pr129 }
+  piston_area:
+    value: 2.45
+    unit: in²
+    est: true
+    basis: "Assumes 1.25 in pistons, as retailer listings name them; Wilwood's release doesn't give the size."
+cost:
+  value: { amount: 300, currency: USD }
+  est: true
+  basis: Placeholder for two calipers; no price checked.
+teams_used:
+  - { team: UC Irvine, years: 2024-2025, source: uci-2025-rolling-chassis-pdr }
+provides:
+  - { capability: brakes.front, source: wilwood-gp200-pr129 }
+sources: [wilwood-gp200-pr129, uci-2025-rolling-chassis-pdr]

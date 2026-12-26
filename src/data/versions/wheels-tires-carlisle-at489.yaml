@@ -1,0 +1,14 @@
+part: wheels-tires
+name: Carlisle AT489 23x7-10 on 10 in wheels
+version_type: off_the_shelf
+summary: Common ATV tire on 10 in wheels. WPI's 2009 report compared it with other options.
+specs:
+  tire_size: { value: 23x7.00-10, source: prioritytire-carlisle-at489 }
+  wheel_size: { value: 10, unit: in, source: prioritytire-carlisle-at489 }
+cost:
+  value: { amount: 551.44, currency: USD, year: 2026 }
+  source: prioritytire-carlisle-at489
+  note: Set of four tires, wheels not included.
+teams_used:
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp, note: Considered in trade study. }
+sources: [prioritytire-carlisle-at489, wpi-2009-mqp]

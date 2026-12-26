@@ -1,0 +1,8 @@
+name: "Steering column and U-joints"
+primary_subteam: suspension-steering
+subteams: [ergo-composites]
+description: "Shaft and joints from the steering wheel to the rack."
+required_in_build: true
+spec_fields:
+  - { key: joints, label: "Joints" }
+  - { key: weight, label: "Weight", unit: "lb" }

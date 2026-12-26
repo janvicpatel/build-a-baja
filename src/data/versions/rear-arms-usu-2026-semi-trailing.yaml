@@ -1,0 +1,12 @@
+part: rear-arms
+name: Semi-trailing arm (Utah State 2026)
+version_type: custom_mechanical
+summary: Semi-trailing rear arm with straight-member control arms on a 4WD car with a Rehlko engine.
+specs:
+  type: { value: Semi-trailing arm, source: usu-2026-baja }
+  travel: { value: 10, unit: in, source: usu-2026-baja, note: Target. The page gives one wheel travel figure and doesn't say front or rear. }
+teams_used:
+  - { team: Utah State University, years: 2025-2026, source: usu-2026-baja }
+provides:
+  - { capability: susp.rear.trailing_arm, source: usu-2026-baja }
+sources: [usu-2026-baja]

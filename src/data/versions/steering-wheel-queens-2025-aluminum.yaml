@@ -1,0 +1,10 @@
+part: steering-wheel
+name: Machined aluminum wheel (Queen's 2025)
+version_type: custom_mechanical
+summary: Custom aluminum steering wheel redesigned to cut 12.4% of its mass.
+specs:
+  diameter: { value: 10, unit: in, est: true, basis: Not stated; typical size. }
+  quick_release: { value: Not stated, source: queens-2025-steering-wheel }
+teams_used:
+  - { team: Queen's University, years: 2025, source: queens-2025-steering-wheel }
+sources: [queens-2025-steering-wheel]

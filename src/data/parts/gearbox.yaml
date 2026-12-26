@@ -1,0 +1,15 @@
+name: Gearbox / reduction
+primary_subteam: drivetrain
+subteams: [brakes, frame]  # brakes when it carries an inboard rotor; frame for the cradle
+description: >
+  Fixed reduction between the CVT secondary and the axles. Its ratio, combined
+  with the CVT range, sets the car's overall gearing. May include reverse, a
+  differential, or a mount for an inboard rear brake.
+required_in_build: true
+spec_fields:
+  - { key: reduction, label: Reduction ratio, unit: ":1" }
+  - { key: stages, label: Stages }
+  - { key: gear_teeth, label: Gear tooth counts }
+  - { key: weight, label: Weight, unit: lb }
+  - { key: case, label: Case }
+  - { key: output, label: Output type }

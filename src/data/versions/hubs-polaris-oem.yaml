@@ -1,0 +1,13 @@
+part: hubs
+name: Polaris OEM hubs and bearings (NAU 2014)
+version_type: oem_donor
+summary: Polaris front hub 5137219 and rear hub 5137278 with sealed ball bearing 3514699 in Polaris bearing carriers.
+specs:
+  bearing: { value: "Sealed ball bearing, Polaris 3514699", source: nau-2014-team19-suspension }
+  accepts_axle: { value: "Yes (splined OEM hubs)", est: true, basis: OEM UTV hubs are splined for CV axles; the report lists part numbers only. }
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+provides:
+  - { capability: hubs.rear.rotor_mount, guess: true, reason: OEM hubs carry the OEM rotor; NAU lists front discs with them. }
+  - { capability: hubs.front.accepts_axle, guess: true }
+sources: [nau-2014-team19-suspension]

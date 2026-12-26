@@ -1,0 +1,10 @@
+part: suspension-pickups
+name: Tabs welded to plate (NAU 2014)
+version_type: custom_mechanical
+summary: Suspension tabs welded to plate steel; each tab was checked at 250 lb in a SolidWorks simulation.
+specs:
+  material: { value: 4130 plate, source: nau-2014-team01-frame }
+  style: { value: Tabs welded to plate, source: nau-2014-team01-frame }
+teams_used:
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team01-frame }
+sources: [nau-2014-team01-frame]

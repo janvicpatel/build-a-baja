@@ -1,0 +1,9 @@
+part: drivetrain-cradle
+name: 1.5 x 3 in rectangular 1018 rails (NAU 2015)
+version_type: custom_mechanical
+summary: Transmission mounted on 1.5 x 3 in 1018 rectangular tube.
+specs:
+  tube: { value: "1.5 x 3 in rectangular, 0.0747 in wall, 1018 steel", source: nau-2015-frame-report }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+sources: [nau-2015-frame-report]

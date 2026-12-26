@@ -1,0 +1,9 @@
+name: "Primary roll cage members"
+primary_subteam: frame
+subteams: []
+description: "The main hoop, front bracing and members the rules call primary. Must meet the minimum tube size."
+required_in_build: true
+spec_fields:
+  - { key: tube, label: "Tube size" }
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

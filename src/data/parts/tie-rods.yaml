@@ -1,0 +1,8 @@
+name: "Toe links / tie rods"
+primary_subteam: suspension-steering
+subteams: []
+description: "Links that set toe and connect the steering rack to the knuckles."
+required_in_build: true
+spec_fields:
+  - { key: size, label: "Size" }
+  - { key: material, label: "Material" }

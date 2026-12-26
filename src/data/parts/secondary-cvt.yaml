@@ -1,0 +1,9 @@
+name: "Secondary CVT"
+primary_subteam: drivetrain
+subteams: []
+description: "The driven pulley of the CVT. Its helix and torsion spring set how the ratio shifts back under load."
+required_in_build: true
+spec_fields:
+  - { key: helix, label: "Helix angle / profile" }
+  - { key: spring, label: "Torsion spring" }
+  - { key: weight, label: "Weight", unit: "lb" }

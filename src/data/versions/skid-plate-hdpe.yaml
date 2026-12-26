@@ -1,0 +1,10 @@
+part: skid-plate
+name: HDPE sheet (NAU 2015)
+version_type: off_the_shelf
+summary: Plastic skid plate. Rules allow metal, fiberglass or plastic, mechanically fastened, with no perforations.
+specs:
+  material: { value: HDPE sheet, source: nau-2015-frame-report }
+  thickness: { value: 0.125, unit: in, est: true, basis: Not stated. }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+sources: [nau-2015-frame-report, baja-rules-2027]

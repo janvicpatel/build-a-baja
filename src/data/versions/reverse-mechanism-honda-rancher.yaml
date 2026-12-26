@@ -1,0 +1,15 @@
+part: reverse-mechanism
+name: Honda Rancher sequential 5-speed with reverse (Utah 2025)
+version_type: oem_donor
+summary: Adapted Honda Rancher transmission with built-in reverse, so no separate transfer case or reverse box.
+specs:
+  type: { value: Built into Honda Rancher 5-speed, source: utah-2025-powertrain-poster }
+  shifter: { value: Shift lever, source: utah-2025-powertrain-poster }
+teams_used:
+  - { team: University of Utah, years: 2025, source: utah-2025-powertrain-poster }
+provides:
+  - { capability: gearbox.reverse, source: utah-2025-powertrain-poster }
+requires:
+  - { capability: electrical.reverse_light, source: baja-rules-2027, reason: "B.10.4.2: cars with a reverse gear need a reverse light." }
+  - { capability: electrical.reverse_alarm, source: baja-rules-2027, reason: "B.10.4.3: cars with a reverse gear need a reverse alarm." }
+sources: [utah-2025-powertrain-poster, baja-rules-2027]

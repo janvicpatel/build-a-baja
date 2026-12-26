@@ -1,0 +1,11 @@
+part: steering-column
+name: Four-section shaft with U-joints (SUNY Canton 2025)
+version_type: custom_mechanical
+summary: Steering shaft split into four sections joined by universal joints to route around the cockpit.
+specs:
+  joints: { value: 3 universal joints (4 sections), source: canton-2025-ebaja }
+teams_used:
+  - { team: SUNY Canton, years: 2025, source: canton-2025-ebaja }
+requires:
+  - { capability: steering.rack, guess: true }
+sources: [canton-2025-ebaja]

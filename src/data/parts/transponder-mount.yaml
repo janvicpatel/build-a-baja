@@ -1,0 +1,7 @@
+name: "Transponder mount"
+primary_subteam: electrical
+subteams: [frame]
+description: "Bracket for the timing transponder at the location the rules specify."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }

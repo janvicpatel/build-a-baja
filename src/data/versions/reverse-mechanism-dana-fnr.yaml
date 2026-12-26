@@ -1,0 +1,14 @@
+part: reverse-mechanism
+name: Dana/Spicer H12 FNR live axle (CU Boulder 2016)
+version_type: off_the_shelf
+summary: Forward-neutral-reverse transaxle with a custom spool in place of the differential.
+specs:
+  type: { value: Dana/Spicer H12 FNR, source: colorado-2016-design-report }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+provides:
+  - { capability: gearbox.reverse, source: colorado-2016-design-report }
+requires:
+  - { capability: electrical.reverse_light, source: baja-rules-2027, reason: "B.10.4.2: cars with a reverse gear need a reverse light." }
+  - { capability: electrical.reverse_alarm, source: baja-rules-2027, reason: "B.10.4.3: cars with a reverse gear need a reverse alarm." }
+sources: [colorado-2016-design-report, baja-rules-2027]

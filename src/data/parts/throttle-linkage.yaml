@@ -1,0 +1,8 @@
+name: "Throttle linkage"
+primary_subteam: drivetrain
+subteams: [ergo-composites]
+description: "Cable or linkage from the throttle pedal to the engine governor, with the required return springs and stops."
+required_in_build: true
+spec_fields:
+  - { key: type, label: "Type" }
+  - { key: weight, label: "Weight", unit: "lb" }

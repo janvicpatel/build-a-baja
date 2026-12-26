@@ -1,0 +1,9 @@
+name: "Data acquisition"
+primary_subteam: electrical
+subteams: []
+description: "Optional sensors, logger and dash used for testing and tuning."
+required_in_build: false
+spec_fields:
+  - { key: logger, label: "Logger" }
+  - { key: sensors, label: "Sensors" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,8 @@
+name: "Ball joints / rod ends"
+primary_subteam: suspension-steering
+subteams: []
+description: "Spherical joints at the ends of arms and links."
+required_in_build: true
+spec_fields:
+  - { key: type, label: "Type" }
+  - { key: size, label: "Size" }

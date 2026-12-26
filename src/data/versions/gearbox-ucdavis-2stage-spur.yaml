@@ -1,0 +1,36 @@
+part: gearbox
+name: Custom two-stage spur, 10:1 (UC Davis 2020)
+version_type: custom_mechanical
+summary: >
+  Custom forward-only spur gearbox with no differential, billet aluminum case
+  machined on a 5-axis CNC mill, gears cut by Gear Enterprises.
+specs:
+  reduction: { value: 10, unit: ":1", source: ucdavis-2020-drivetrain-report }
+  stages:
+    value: 2
+    source: ucdavis-2020-gearbox-presentation
+    note: Inferred from two listed meshes on three shafts (input, counter, output).
+  gear_teeth:
+    value: "24:80 and 32:96"
+    source: ucdavis-2020-gearbox-presentation
+    note: 80/24 x 96/32 = 10.0, matches the stated ratio.
+  case: { value: "Billet aluminum, 5-axis CNC machined", source: ucdavis-2020-drivetrain-report }
+  output: { value: "Rear half shafts, no differential, forward only", source: ucdavis-2020-drivetrain-report }
+manufacturing: { value: Case machined in-house on 5-axis CNC; gears and shafts cut by Gear Enterprises, source: ucdavis-2020-drivetrain-report }
+cost:
+  value: { amount: 2500, currency: USD }
+  est: true
+  basis: Placeholder for outsourced gears plus billet case. No cost in sources.
+teams_used:
+  - { team: UC Davis, years: 2019-2020, source: ucdavis-2020-drivetrain-report }
+cons:
+  - { value: No reverse, source: ucdavis-2020-drivetrain-report, note: '"forward capability only"' }
+provides:
+  - { capability: gearbox.output.rear, source: ucdavis-2020-drivetrain-report }
+  - capability: gearbox.brake_mount.final_drive
+    guess: true
+    reason: UC Davis lists only one rear caliper, which suggests a single inboard rotor on the gearbox output.
+sources: [ucdavis-2020-drivetrain-report, ucdavis-2020-gearbox-presentation]
+open_questions:
+  - Did UC Davis mount the rear rotor on the gearbox output? The report lists one rear caliper but does not say where.
+  - Gearbox weight?

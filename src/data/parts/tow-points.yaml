@@ -1,0 +1,7 @@
+name: "Tow points"
+primary_subteam: frame
+subteams: []
+description: "Front and rear tow points of the size and location the rules specify."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }

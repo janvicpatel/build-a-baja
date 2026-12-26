@@ -1,0 +1,14 @@
+part: ball-joints
+name: Synergy 1 in uniball cups (NAU 2014)
+version_type: off_the_shelf
+summary: Weld-in uniball cups at the A-arm outer ends.
+specs:
+  type: { value: Uniball (spherical bearing) in weld-in cup, source: nau-2014-team19-suspension }
+  size: { value: 1 in, source: nau-2014-team19-suspension }
+cost:
+  value: { amount: 80, currency: USD, year: 2014 }
+  source: nau-2014-team19-suspension
+  note: $20 each x 4.
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+sources: [nau-2014-team19-suspension]

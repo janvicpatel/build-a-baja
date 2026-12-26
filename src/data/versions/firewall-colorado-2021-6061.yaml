@@ -1,0 +1,14 @@
+part: firewall
+name: Two-piece 0.025 in 6061 aluminum (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Thin aluminum firewall in two pieces.
+specs:
+  material: { value: 6061 aluminum, source: colorado-2021-whitepaper }
+  thickness: { value: 0.025, unit: in, source: colorado-2021-whitepaper, note: Above the 0.02 in minimum. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+cons:
+  - { value: Multi-panel firewalls must have no gaps at joints, source: baja-rules-2027, note: B.8.3 }
+provides:
+  - { capability: ergo.firewall, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper, baja-rules-2027]

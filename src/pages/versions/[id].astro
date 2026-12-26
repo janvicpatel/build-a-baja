@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceChip from '../../components/SourceChip.astro';
+import RuleItem from '../../components/RuleItem.astro';
+import Schematic from '../../components/Schematic.astro';
+import { loadCatalog, refId, formatValue, versionTypeLabel } from '../../lib/catalog.js';
+
+export async function getStaticPaths() {
+  const { versions } = await loadCatalog();
+  return Object.keys(versions).map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const { versions, parts, subteams, sources } = await loadCatalog();
+const v = versions[id];
+const pid = refId(v.part);
+const part = parts[pid];
+const owner = refId(part.primary_subteam);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Show specs in the part's field order, then any extra keys.
+const known = part.spec_fields.map((f) => f.key);
+const rows = [
+  ...part.spec_fields.filter((f) => v.specs[f.key]).map((f) => ({ label: f.label, sv: v.specs[f.key] })),
+  ...Object.entries(v.specs).filter(([k]) => !known.includes(k)).map(([k, sv]) => ({ label: k.replace(/_/g, ' '), sv })),
+];
+const credits = [...new Set(v.sources.flatMap((s) => sources[refId(s)]?.credits ?? []))];
+---
+<Base title={v.name}>
+  <p class="crumbs">
+    <a href={`${base}/`}>Catalog</a> / <a href={`${base}/subteams/${owner}/`}>{subteams[owner].name}</a> /{' '}
+    <a href={`${base}/parts/${pid}/`}>{part.name}</a> /
+  </p>
+  <div class="version-hero">
+    <div>
+      <p class="eyebrow">{versionTypeLabel[v.version_type]}</p>
+      <h1>{v.name}</h1>
+      <p class="lede">{v.summary}</p>
+      {v.cost && <p class="eyebrow">Cost</p>}
+      {v.cost && <p style="font:600 1.6rem var(--mono);margin:0">{formatValue(v.cost)}<SourceChip value={v.cost} /></p>}
+    </div>
+    <Schematic id={id} />
+  </div>
+
+  <h2>Specs</h2>
+  <table>
+    {rows.map((r) => (
+      <tr><th>{r.label}</th><td>{formatValue(r.sv)}<SourceChip value={r.sv} />{r.sv.est && <div class="muted">Estimate: {r.sv.basis}</div>}{r.sv.note && <div class="muted">{r.sv.note}</div>}</td></tr>
+    ))}
+    {v.cost && <tr><th>Cost</th><td>{formatValue(v.cost)}<SourceChip value={v.cost} />{v.cost.est && <div class="muted">Estimate: {v.cost.basis}</div>}{v.cost.note && <div class="muted">{v.cost.note}</div>}</td></tr>}
+    {v.manufacturing && <tr><th>Manufacturing</th><td>{v.manufacturing.value}<SourceChip value={v.manufacturing} /></td></tr>}
+    {v.materials.length > 0 && <tr><th>Materials</th><td>{v.materials.map((m) => <div>{m.value}<SourceChip value={m} /></div>)}</td></tr>}
+  </table>
+
+  {v.teams_used.length > 0 && <>
+    <h2>Teams that used it</h2>
+    <ul>{v.teams_used.map((t) => <li>{t.team} ({t.years}){t.note && <span class="muted"> · {t.note}</span>}<SourceChip value={t} /></li>)}</ul>
+  </>}
+
+  <div class="columns">
+    <div><h2>Pros</h2>{v.pros.length ? <ul>{v.pros.map((p) => <li>{p.value}<SourceChip value={p} /></li>)}</ul> : <p class="muted">None documented yet.</p>}</div>
+    <div><h2>Cons</h2>{v.cons.length ? <ul>{v.cons.map((c) => <li>{c.value}<SourceChip value={c} /></li>)}</ul> : <p class="muted">None documented yet.</p>}</div>
+  </div>
+
+  <h2>Compatibility</h2>
+  <div class="columns">
+    <div><h3>Provides</h3><ul class="rules">{v.provides.map((r) => <RuleItem rule={r} />)}</ul></div>
+    <div>
+      <h3>Requires</h3>
+      {v.requires.length ? <ul class="rules">{v.requires.map((r) => <RuleItem rule={r} />)}</ul> : <p class="muted">Nothing beyond the basics.</p>}
+      {v.conflicts.length > 0 && <><h3>Conflicts with</h3><ul class="rules">{v.conflicts.map((r) => <RuleItem rule={r} />)}</ul></>}
+    </div>
+  </div>
+
+  <h2>Sources and credits</h2>
+  <ul>
+    {v.sources.map((s) => { const src = sources[refId(s)]; return (
+      <li>{src.url ? <a href={src.url} target="_blank" rel="noopener">{src.title}</a> : src.title} <span class="muted">· {src.publisher}{src.year ? `, ${src.year}` : ''} · {src.url ? 'accessed' : 'given'} {src.accessed.toISOString().slice(0, 10)}</span></li>
+    ); })}
+  </ul>
+  {credits.length > 0 && <p class="muted">Original work by {credits.join(', ')}.</p>}
+</Base>

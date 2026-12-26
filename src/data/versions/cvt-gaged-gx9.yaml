@@ -1,0 +1,49 @@
+part: primary-cvt
+name: Gaged GX9 (tuned in-house)
+version_type: off_the_shelf_tuned
+summary: >
+  Commercial Baja CVT sold as a primary and secondary pair. Lighter and with a
+  narrower ratio range than the CVTech it often replaces. Rochester switched to
+  it from a CVTech, which let them use a smaller gearbox ratio and a lighter gearbox.
+specs:
+  ratio_range:
+    value: { min: 0.9, max: 3.9 }
+    unit: ":1"
+    source: rochester-2017-drivetrain
+    note: UC Davis 2020 report gives the same 3.9 to 0.9.
+  weight:
+    value: 16.5
+    unit: lb
+    source: gaged-gx9-specifications
+    note: Gaged gives 15 to 18 lb for the assembled pair; Rochester said about 14 lb and Cal Poly measured close to 18 lb.
+  center_distance: { value: 10, unit: in, source: gaged-gx9-systems, note: 8.5 in also offered; 9.1 in with the 7.5 in driven. }
+  engagement_rpm:
+    value: 2700
+    unit: rpm
+    source: ucdavis-2020-drivetrain-report
+    note: UC Davis tuning target for the old Briggs engine (peak torque). 2027 cars use the Rehlko CH440, so retune.
+  shift_out_rpm:
+    value: 3800
+    unit: rpm
+    source: ucdavis-2020-drivetrain-report
+    note: UC Davis tuning target for the old Briggs engine (peak power).
+  control: { value: Mechanical flyweights, source: ucdavis-2020-drivetrain-report }
+cost:
+  value: { amount: 1225, currency: USD, year: 2021 }
+  source: jhu-2021-cost-reduction
+  note: "What one team reported in 2021, so it may be out of date. Gaged gives current prices by email quote."
+teams_used:
+  - { team: University of Rochester, years: 2016-2017, source: rochester-2017-drivetrain, note: Switched from CVTech }
+  - { team: UC Davis, years: 2019-2020, source: ucdavis-2020-drivetrain-report }
+pros:
+  - { value: Lighter than the 22 lb CVTech it replaced at Rochester, source: rochester-2017-drivetrain }
+  - { value: Higher launch ratio allows a smaller gearbox reduction and lighter gears, source: rochester-2017-drivetrain }
+cons:
+  - { value: "Measured shift was 3.5:1 to 0.95:1 in endurance testing, short of the nominal range", source: calpoly-2019-ecvt }
+  - { value: High rotating inertia (54.2 lb-in2 vs 15.1 for Cal Poly's eCVT), source: calpoly-2019-ecvt }
+  - { value: "Narrower top end (0.9:1 vs 0.45:1) lowers top speed for the same gearbox", est: true, basis: Inferred from the two ratio ranges on the Rochester page. }
+provides:
+  - { capability: cvt.primary, source: ucdavis-2020-drivetrain-report }
+requires:
+  - { capability: cvt.family.gaged, source: ucdavis-2020-drivetrain-report, reason: Runs with the matching GX9 secondary (UC Davis lists GX9 drive and driven pulleys). }
+sources: [rochester-2017-drivetrain, ucdavis-2020-drivetrain-report, jhu-2021-cost-reduction, gaged-gx9-specifications, gaged-gx9-systems, calpoly-2019-ecvt]

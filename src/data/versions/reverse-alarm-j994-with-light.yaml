@@ -1,0 +1,12 @@
+part: reverse-alarm
+name: SAE J994 alarm plus R-marked LED reverse light
+version_type: generic_pattern
+summary: Back-up alarm rated to SAE J994 (or J1741) on the frame behind the rear roll hoop, and an LED reverse light marked "R" at least 700 mm up, both switched by the reverse gear.
+specs:
+  trigger: { value: Switch on the reverse selector, est: true, basis: Usual setup; rules only say it sounds in reverse. }
+provides:
+  - { capability: electrical.reverse_alarm, source: baja-rules-2027 }
+  - { capability: electrical.reverse_light, source: baja-rules-2027 }
+requires:
+  - { capability: gearbox.reverse, guess: true, reason: Only needed with a reverse gear. }
+sources: [baja-rules-2027]

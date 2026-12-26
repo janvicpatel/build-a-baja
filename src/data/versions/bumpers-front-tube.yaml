@@ -1,0 +1,8 @@
+part: bumpers
+name: Front bumper hoop from secondary tube (general example)
+version_type: generic_pattern
+summary: Light front hoop from secondary-size 4130 tube that doubles as the front tow point mount.
+specs:
+  tube: { value: 1.0 in OD x 0.035 in, est: true, basis: Secondary-size tube; general pattern. }
+  material: { value: 4130, est: true, basis: General pattern. }
+sources: [baja-rules-2027]

@@ -1,0 +1,9 @@
+name: "Brake lines and fittings"
+primary_subteam: brakes
+subteams: []
+description: "Hard lines, braided hoses and fittings that carry fluid from the master cylinders to the calipers."
+required_in_build: true
+spec_fields:
+  - { key: line_type, label: "Line type" }
+  - { key: fitting_standard, label: "Fitting standard" }
+  - { key: weight, label: "Weight", unit: "lb" }

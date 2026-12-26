@@ -1,0 +1,11 @@
+part: drivetrain-cradle
+name: Two lower tubes in the engine bay (NAU 2014)
+version_type: custom_mechanical
+summary: Drivetrain loads carried on the two bottom tubes of the engine compartment. The car had a critical engine mount failure at competition.
+specs:
+  tube: { value: Frame tubes (size not stated), est: true, basis: Report doesn't give the cradle tube size. }
+teams_used:
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team01-frame }
+cons:
+  - { value: Engine mount failed at competition, source: nau-2014-team01-frame }
+sources: [nau-2014-team01-frame]

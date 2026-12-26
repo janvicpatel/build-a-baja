@@ -1,0 +1,9 @@
+name: "Front and rear bumpers"
+primary_subteam: frame
+subteams: []
+description: "Bumpers that protect the cage and allow pushing."
+required_in_build: true
+spec_fields:
+  - { key: tube, label: "Tube size" }
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

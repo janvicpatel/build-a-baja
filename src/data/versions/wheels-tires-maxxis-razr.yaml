@@ -1,0 +1,12 @@
+part: wheels-tires
+name: Maxxis Razr 23x7-10 6-ply on 10 in wheels
+version_type: off_the_shelf
+summary: Aggressive 6-ply ATV front tire on 10 in wheels.
+specs:
+  tire_size: { value: 23x7.00-10, source: prioritytire-maxxis-razr }
+  wheel_size: { value: 10, unit: in, source: prioritytire-maxxis-razr }
+cost:
+  value: { amount: 408, amount_max: 606, currency: USD, year: 2026 }
+  source: chapmoto-maxxis-razr
+  note: Four tires at $102 to $151.50 each across Razr sizes; 23x7-10 6-ply was out of stock.
+sources: [prioritytire-maxxis-razr, chapmoto-maxxis-razr]

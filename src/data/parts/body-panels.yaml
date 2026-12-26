@@ -1,0 +1,9 @@
+name: "Body panels"
+primary_subteam: ergo-composites
+subteams: [frame]
+description: "Side and floor panels that keep debris and limbs inside the cage."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: manufacturing, label: "Manufacturing method" }
+  - { key: weight, label: "Weight", unit: "lb" }

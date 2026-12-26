@@ -1,0 +1,10 @@
+part: battery
+name: Li-ion / LiPo pack charged off the car
+version_type: generic_pattern
+summary: Lightweight lithium pack, charged only off the vehicle with its OEM charger. Quick-change packs aft of the firewall can't be unplugged during refueling.
+specs:
+  chemistry: { value: Li-ion or LiPo, source: baja-rules-2027, note: B.10.1.1.6 }
+  capacity: { value: 4, unit: Ah, est: true, basis: Placeholder. }
+provides:
+  - { capability: electrical.battery, source: baja-rules-2027 }
+sources: [baja-rules-2027]

@@ -1,0 +1,30 @@
+part: primary-cvt
+name: Lead-screw eCVT moving both pulleys (Cal Poly 2019)
+version_type: custom_electronic
+summary: >
+  Electric motor through a 28:1 gearbox drives an ACME lead screw and lever
+  arms that move one face of each pulley. Hall-effect sensors read primary and
+  secondary speed. About 16 lb, against close to 18 lb for the Gaged GX9.
+specs:
+  ratio_range: { value: { min: 0.71, max: 3.94 }, unit: ":1", source: calpoly-2019-ecvt, note: Target was 4:1 to 0.75:1. }
+  weight: { value: 16, unit: lb, source: calpoly-2019-ecvt, note: '"just under 16 lbs", estimated' }
+  control: { value: "Motor, 28:1 gearbox, ACME lead screw and lever arms", source: calpoly-2019-ecvt }
+cost:
+  value: { amount: 1000, currency: USD, year: 2019 }
+  source: calpoly-2019-ecvt
+  note: Team target (plus or minus 25%); cost-report limit $1,225.
+teams_used:
+  - { team: Cal Poly San Luis Obispo, years: 2019, source: calpoly-2019-ecvt }
+pros:
+  - { value: Far lower rotating inertia than the GX9 (15.1 vs 54.2 lb-in2), source: calpoly-2019-ecvt }
+cons:
+  - { value: Controller came from a separate project and isn't described, source: calpoly-2019-ecvt }
+provides:
+  - { capability: cvt.primary, source: calpoly-2019-ecvt }
+  - { capability: cvt.secondary, source: calpoly-2019-ecvt, reason: Actuates the inboard secondary sheave too; both pulleys are part of the design. }
+  - { capability: cvt.control.electronic, source: calpoly-2019-ecvt }
+requires:
+  - { capability: electrical.cvt_controller, source: calpoly-2019-ecvt, reason: Supplied by Cal Poly's separate Controls project. }
+  - { capability: electrical.cvt_sensors, source: calpoly-2019-ecvt, reason: Hall-effect speed sensors on both pulleys. }
+  - { capability: electrical.actuator_power, guess: true }
+sources: [calpoly-2019-ecvt]

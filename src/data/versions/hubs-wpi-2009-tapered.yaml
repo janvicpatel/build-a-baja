@@ -1,0 +1,10 @@
+part: hubs
+name: Custom hub on tapered roller bearings (WPI 2009)
+version_type: custom_mechanical
+summary: Team-made front hub on tapered bearings with seals.
+specs:
+  bearing: { value: Tapered roller bearings with seals, source: wpi-2009-mqp }
+  accepts_axle: { value: No (undriven front), est: true, basis: WPI 2009 was rear-drive; front hubs carry no axle. }
+teams_used:
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp }
+sources: [wpi-2009-mqp]

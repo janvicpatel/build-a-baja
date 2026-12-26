@@ -1,0 +1,8 @@
+name: "Suspension pickup points"
+primary_subteam: frame
+subteams: [suspension-steering]
+description: "Frame mounts for the A-arms, trailing arms and shocks. They set suspension geometry."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: style, label: "Style" }

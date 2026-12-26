@@ -1,0 +1,9 @@
+part: reverse-mechanism
+name: No reverse (forward only, UC Davis 2020)
+version_type: generic_pattern
+summary: Forward-only gearbox. Saves weight and skips the reverse light and alarm, but the car can't back out of a stuck spot.
+specs:
+  type: { value: None, source: ucdavis-2020-drivetrain-report }
+teams_used:
+  - { team: UC Davis, years: 2019-2020, source: ucdavis-2020-drivetrain-report }
+sources: [ucdavis-2020-drivetrain-report]

@@ -1,0 +1,9 @@
+part: ignition-circuit
+name: Kill switches in the main harness (general example)
+version_type: generic_pattern
+summary: Kill switch leads run in the main harness. Brake light, reverse light and alarm must stay powered whatever the kill switches do.
+specs:
+  design: { value: Kill leads in main harness; safety circuits never switched, source: baja-rules-2027, note: Article 10 }
+requires:
+  - { capability: electrical.kill_switches, source: baja-rules-2027 }
+sources: [baja-rules-2027]

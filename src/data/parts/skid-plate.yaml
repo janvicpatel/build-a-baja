@@ -1,0 +1,9 @@
+name: "Skid plate"
+primary_subteam: frame
+subteams: [ergo-composites]
+description: "Plate under the engine and gearbox (rear of the car) that protects the drivetrain from rocks. Separate from the belly pan, which covers the cockpit floor."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: thickness, label: "Thickness", unit: "in" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,7 @@
+name: "Reverse alarm and light"
+primary_subteam: electrical
+subteams: [drivetrain]
+description: "Audible alarm and light that come on when reverse is selected."
+required_in_build: true
+spec_fields:
+  - { key: trigger, label: "Trigger" }

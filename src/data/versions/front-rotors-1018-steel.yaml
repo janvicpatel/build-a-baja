@@ -1,0 +1,18 @@
+part: front-rotors
+name: 6 in 1018 steel rotor (UC Davis 2020)
+version_type: custom_mechanical
+summary: >
+  Small, thin mild-steel rotor. UC Irvine's 2025 preliminary design review
+  also ran a thermal simulation of a 1018 steel rotor.
+specs:
+  rotor_diameter: { value: 152.4, unit: mm, source: ucdavis-2020-drivetrain-report, note: 6 in }
+  rotor_thickness: { value: 3.2, unit: mm, source: ucdavis-2020-drivetrain-report, note: 1/8 in }
+  material: { value: 1018 steel, source: ucdavis-2020-drivetrain-report }
+teams_used:
+  - { team: UC Davis, years: 2019-2020, source: ucdavis-2020-drivetrain-report }
+  - { team: UC Irvine, years: 2024-2025, source: uci-2025-rolling-chassis-pdr, note: Preliminary design; size not given. }
+pros:
+  - { value: "Thermal FEA peak about 539 F (UC Irvine)", source: uci-2025-rolling-chassis-pdr }
+provides:
+  - { capability: brakes.front, source: ucdavis-2020-drivetrain-report }
+sources: [ucdavis-2020-drivetrain-report, uci-2025-rolling-chassis-pdr]

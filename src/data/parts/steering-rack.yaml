@@ -1,0 +1,9 @@
+name: "Steering rack"
+primary_subteam: suspension-steering
+subteams: [frame]
+description: "Rack-and-pinion that turns steering wheel rotation into tie-rod travel."
+required_in_build: true
+spec_fields:
+  - { key: ratio, label: "Ratio / travel per turn", unit: "in/rev" }
+  - { key: brand, label: "Brand / model" }
+  - { key: weight, label: "Weight", unit: "lb" }

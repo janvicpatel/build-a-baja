@@ -1,0 +1,10 @@
+part: cvt-cover
+name: Fiberglass cover (Rochester before 2016, not legal now)
+version_type: custom_mechanical
+summary: Fiberglass enclosure Rochester replaced in 2016. Fiberglass is not an allowed HROE material under the 2027 rules, so this cover alone fails tech.
+specs:
+  material: { value: Fiberglass, source: rochester-2016-cvt-cover }
+cons:
+  - { value: Insulates the CVT and traps heat, source: rochester-2016-cvt-cover }
+  - { value: "Not an HROE material: guards must be steel or aluminum", source: baja-rules-2027, note: B.9.2.1 }
+sources: [rochester-2016-cvt-cover, baja-rules-2027]

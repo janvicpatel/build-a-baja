@@ -1,0 +1,16 @@
+part: driveshaft
+name: Driveshaft under an ABS cover (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Driveshaft inside a 3 in ID ABS tube held by two 0.125 in aluminum hoops.
+specs:
+  joints: { value: Not stated, est: true, basis: Paper describes only the cover. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+cons:
+  - { value: "ABS cover isn't HROE material; 2027 rules need metal retaining hoops at least 1 in wide", source: baja-rules-2027, note: B.9.2.2.2 }
+provides:
+  - { capability: drivetrain.4wd.driveshaft, source: colorado-2021-whitepaper }
+requires:
+  - { capability: drivetrain.4wd.transfer, guess: true }
+  - { capability: frame.driveshaft_space, guess: true }
+sources: [colorado-2021-whitepaper, baja-rules-2027]

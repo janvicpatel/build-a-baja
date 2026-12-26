@@ -1,0 +1,10 @@
+part: engine-mount
+name: 6061 sidewalls with 4130 bosses (CU Boulder 2016)
+version_type: custom_mechanical
+summary: 1/4 in 6061 aluminum sidewalls with 4130 steel screw bosses.
+specs:
+  material: { value: 1/4 in 6061 aluminum with 4130 steel bosses, source: colorado-2016-design-report }
+  isolation: { value: Hard mounted, est: true, basis: No isolators mentioned. }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+sources: [colorado-2016-design-report]

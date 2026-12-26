@@ -1,0 +1,9 @@
+name: "Secondary roll cage members"
+primary_subteam: frame
+subteams: []
+description: "Supporting members that complete the cage."
+required_in_build: true
+spec_fields:
+  - { key: tube, label: "Tube size" }
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,11 @@
+part: cvt-cover
+name: 1.5 mm steel band guard (rule minimum)
+version_type: generic_pattern
+summary: Continuous steel band around the belt drive, at least 13 mm wider than the pulleys on each side, with side plates where it isn't.
+specs:
+  material: { value: "Steel, 1.5 mm minimum (AISI 1010 or stronger)", source: baja-rules-2027, note: B.9.2.1 }
+  manufacturing: { value: Rolled band plus side plates, est: true, basis: Common way to build it. }
+  cooling: { value: Vents with no straight path out, source: baja-rules-2027, note: B.9.2.2.1 }
+provides:
+  - { capability: drivetrain.cvt_guard, source: baja-rules-2027 }
+sources: [baja-rules-2027]

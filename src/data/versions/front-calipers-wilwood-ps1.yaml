@@ -1,0 +1,24 @@
+part: front-calipers
+name: Wilwood PS-1
+version_type: off_the_shelf
+summary: Small, light Wilwood caliper that shows up on many Baja cars, front and rear.
+specs:
+  pistons: { value: 2, source: summit-wilwood-ps1-120-8374 }
+  piston_area:
+    value: 1.97
+    unit: in²
+    est: true
+    basis: "Computed: 2 x pi/4 x 1.12 in squared. Not stated by Wilwood."
+  brand: { value: Wilwood PS-1 (120-8374 LH / 120-8373 RH), source: summit-wilwood-ps1-120-8374, note: "1.12 in pistons, 0.20 in rotor" }
+  weight: { value: 0.93, unit: lb, source: summit-wilwood-ps1-120-8374 }
+cost:
+  value: { amount: 215.84, currency: USD, year: 2026 }
+  source: summit-wilwood-ps1-120-8374
+  note: $107.92 each x 2.
+teams_used:
+  - { team: University of Colorado Boulder, years: 2016, source: colorado-2016-design-report }
+  - { team: Utah State University, years: 2024, source: usu-2024-baja }
+  - { team: University of Akron, years: 2015, source: akron-2015-brakes, note: Bore reduced from 1.12 to 1.00 in. }
+provides:
+  - { capability: brakes.front, source: summit-wilwood-ps1-120-8374 }
+sources: [summit-wilwood-ps1-120-8374, colorado-2016-design-report, usu-2024-baja, akron-2015-brakes]

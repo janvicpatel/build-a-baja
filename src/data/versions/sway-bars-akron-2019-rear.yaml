@@ -1,0 +1,12 @@
+part: sway-bars
+name: Rear anti-roll bar (Akron 2019)
+version_type: custom_mechanical
+summary: Rear anti-roll bar that cut the car's turning radius by 15.6% in testing.
+specs:
+  diameter: { value: 0.5, unit: in, est: true, basis: Size not in the abstract; placeholder. }
+  material: { value: Spring steel, est: true, basis: Usual material; not stated. }
+teams_used:
+  - { team: University of Akron, years: 2019, source: akron-2019-anti-roll-bar }
+pros:
+  - { value: 15.6% smaller turning radius, source: akron-2019-anti-roll-bar }
+sources: [akron-2019-anti-roll-bar]

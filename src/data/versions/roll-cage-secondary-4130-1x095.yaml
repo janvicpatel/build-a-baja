@@ -1,0 +1,10 @@
+part: roll-cage-secondary
+name: 4130 1.0 x 0.095 in (NAU 2014)
+version_type: custom_mechanical
+summary: Heavier-wall secondary tube, 60 ft ordered for secondary supports.
+specs:
+  tube: { value: 1.0 in OD x 0.095 in wall, source: nau-2014-team01-frame }
+  material: { value: 4130 chromoly, source: nau-2014-team01-frame }
+teams_used:
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team01-frame }
+sources: [nau-2014-team01-frame]

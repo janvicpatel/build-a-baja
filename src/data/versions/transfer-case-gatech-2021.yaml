@@ -1,0 +1,13 @@
+part: transfer-case
+name: Custom transfer case (Georgia Tech 2021)
+version_type: custom_mechanical
+summary: Custom transfer case feeding a longitudinal driveshaft to a Yamaha differential with selectable 4WD modes.
+specs:
+  engagement: { value: Selectable 4WD modes at the Yamaha differential, source: gatech-2021-4wd }
+teams_used:
+  - { team: Georgia Tech, years: 2021, source: gatech-2021-4wd }
+provides:
+  - { capability: drivetrain.4wd.transfer, source: gatech-2021-4wd }
+requires:
+  - { capability: drivetrain.4wd.front_diff, source: gatech-2021-4wd }
+sources: [gatech-2021-4wd]

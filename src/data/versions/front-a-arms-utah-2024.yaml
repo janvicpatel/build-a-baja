@@ -1,0 +1,14 @@
+part: front-a-arms
+name: Long-travel double A-arm, 13.7 in (Utah 2024)
+version_type: custom_mechanical
+summary: 4130 double A-arm front with 57.5 in track, 6.3 deg caster and 12.6 in ground clearance.
+specs:
+  travel: { value: 13.7, unit: in, source: utah-2024-suspension-poster, note: Target was 14 in. }
+  material: { value: 4130 steel tube, source: utah-2024-suspension-poster }
+teams_used:
+  - { team: University of Utah, years: 2024, source: utah-2024-suspension-poster }
+cons:
+  - { value: "57.5 in track uses most of the 64 in maximum vehicle width", source: baja-rules-2027 }
+provides:
+  - { capability: susp.front.double_a_arm, source: utah-2024-suspension-poster }
+sources: [utah-2024-suspension-poster, baja-rules-2027]

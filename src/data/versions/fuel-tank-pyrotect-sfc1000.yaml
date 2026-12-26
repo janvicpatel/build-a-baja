@@ -1,0 +1,17 @@
+part: fuel-tank
+name: Pyrotect SFC1000 (the only legal tank)
+version_type: off_the_shelf
+summary: The one permitted fuel tank, used unmodified and mounted on supported secondary-size tubes with every mounting hole used.
+specs:
+  material: { value: "0.125 in 6061 aluminum with baffle, anodized", source: pyrotect-sfc1000 }
+cost:
+  value: { amount: 350, currency: USD, year: 2026 }
+  source: pyrotect-sfc1000
+  note: SKU PBWT01. Includes 2.5 in bung, vented Kelch 225 cap and 3/16 in hose barb. Rules require the retail price in the cost report.
+cons:
+  - { value: Must mount to tubes supported at both ends; removable or cantilevered mounting is prohibited, source: baja-rules-2027, note: B.6.5.1 }
+provides:
+  - { capability: drivetrain.fuel_tank, source: baja-rules-2027 }
+sources: [baja-rules-2027, pyrotect-sfc1000]
+open_questions:
+  - Capacity is only on Pyrotect's drawing PDF (Baja_SAE_Fuel_Tank_Rev_NC); not read yet.

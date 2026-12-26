@@ -1,0 +1,38 @@
+part: gearbox
+name: OEM ATV 5-speed + 3:1 chain final drive (NAU 2014)
+version_type: oem_donor
+summary: >
+  Off-the-shelf ATV/UTV gearbox (GaoKin T03) with park, neutral, high, low and
+  reverse, followed by a 36:12 sprocket and chain final drive.
+specs:
+  reduction:
+    value: 8.2
+    unit: ":1"
+    source: nau-2014-team02-report
+    note: "High gear 2.734 x chain 3.0 = 8.2. Low gear is 5.682 x 3.0 = 17.0."
+  stages: { value: Gearbox plus chain final drive, source: nau-2014-team02-report }
+  gear_teeth: { value: "Chain sprockets 12:36", source: nau-2014-team02-report }
+  output: { value: "Chain to rear output shaft (1040 steel, 25.4 mm)", source: nau-2014-team02-report }
+cost:
+  value: { amount: 499, currency: USD, year: 2014 }
+  source: nau-2014-team02-report
+  locator: Table 16
+  note: Gearbox $400 + sprockets $64 + chain $15 + keys $20.
+teams_used:
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team02-report }
+pros:
+  - { value: Includes reverse and a low range, source: nau-2014-team02-report }
+cons:
+  - { value: Model number is inconsistent in the report (T03 vs 02-A), source: nau-2014-team02-report }
+provides:
+  - { capability: gearbox.output.rear, source: nau-2014-team02-report }
+  - { capability: gearbox.reverse, source: nau-2014-team02-report }
+  - capability: gearbox.brake_mount.intermediate
+    guess: true
+    reason: A rotor on the gearbox itself would sit before the chain final drive. A rotor on the chain-driven output shaft would be legal; we don't know which NAU used.
+requires:
+  - { capability: electrical.reverse_light, source: baja-rules-2027, reason: "B.10.4.2: cars with a reverse gear need a reverse light." }
+  - { capability: electrical.reverse_alarm, source: baja-rules-2027, reason: "B.10.4.3: cars with a reverse gear need a reverse alarm." }
+sources: [nau-2014-team02-report, baja-rules-2027]
+open_questions:
+  - Should reduction use the high gear (8.2:1) or low gear (17.0:1)? The schema holds one number per version today.

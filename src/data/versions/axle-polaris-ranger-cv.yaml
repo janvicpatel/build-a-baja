@@ -1,0 +1,24 @@
+part: cv-axle
+name: Polaris Ranger 4x4 CV axles (2011-2014)
+version_type: oem_donor
+summary: OEM UTV CV axles reused as Baja half shafts.
+specs:
+  donor: { value: 2011-2014 Polaris Ranger 4x4, source: ucdavis-2020-drivetrain-report }
+  power_rating: { value: 68, unit: hp, source: ucdavis-2020-drivetrain-report }
+  max_angle: { value: 30, unit: deg, source: ucdavis-2020-drivetrain-report }
+cost:
+  value: { amount: 260, currency: USD, year: 2014 }
+  source: nau-2014-team02-report
+  locator: Table 16
+  note: NAU budgeted $260 each for Polaris half shafts. Same brand, model not stated, so treat as a rough price.
+teams_used:
+  - { team: UC Davis, years: 2019-2020, source: ucdavis-2020-drivetrain-report }
+pros:
+  - { value: Rated far above the Baja engine's power, est: true, basis: "68 hp rating vs the single-cylinder Rehlko CH440 spec engine (2027 rules, power not stated there)." }
+provides:
+  - { capability: axle.rear.cv, source: ucdavis-2020-drivetrain-report }
+requires:
+  - { capability: gearbox.output.rear, guess: true, reason: Half shafts need a gearbox output to connect to. }
+sources: [ucdavis-2020-drivetrain-report, nau-2014-team02-report]
+open_questions:
+  - Weight per axle?

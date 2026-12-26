@@ -1,0 +1,23 @@
+part: master-cylinders
+name: Two Tilton 78-Series, 0.625 in (CU Boulder 2021)
+version_type: off_the_shelf
+summary: >
+  Two 5/8 in Tilton master cylinders mounted vertically with remote
+  reservoirs. They replaced 3/4 in Wilwood units with fixed reservoirs.
+specs:
+  bore: { value: 0.625, unit: in, source: colorado-2021-whitepaper }
+  count: { value: 2, est: true, basis: The paper doesn't give a count. One per circuit is assumed. }
+  brand: { value: Tilton 78-Series (78-625), source: summit-tilton-78-625, note: CU Boulder says "Tilton 0.625 in"; the series is our match from Summit. }
+cost:
+  value: { amount: 501.98, currency: USD, year: 2026 }
+  source: summit-tilton-78-625
+  note: $250.99 each x 2. Reservoir not included.
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+provides:
+  - { capability: brakes.mc.dual_single, guess: true, reason: The paper doesn't give a count; one per circuit is assumed. }
+  - { capability: brakes.circuits.two_independent, source: colorado-2021-whitepaper }
+requires:
+  - { capability: brakes.reservoir.remote, source: summit-tilton-78-625, reason: "Remote reservoir, sold separately." }
+  - { capability: brakes.bias.balance_bar, guess: true, reason: Two single master cylinders are split by a balance bar. }
+sources: [colorado-2021-whitepaper, summit-tilton-78-625]

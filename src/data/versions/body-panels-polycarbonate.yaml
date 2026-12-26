@@ -1,0 +1,9 @@
+part: body-panels
+name: 0.125 in polycarbonate, 10 panels (CU Boulder 2020)
+version_type: custom_mechanical
+summary: The thicker, heavier panel set CU Boulder replaced in 2021.
+specs:
+  material: { value: "Polycarbonate, 0.125 in", source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2019-2020, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]

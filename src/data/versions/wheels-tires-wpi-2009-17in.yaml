@@ -1,0 +1,10 @@
+part: wheels-tires
+name: Custom 17 in rims with 25 in motocross tires (WPI 2009)
+version_type: custom_mechanical
+summary: Large-diameter custom aluminum rims with motocross-style tires instead of ATV tires.
+specs:
+  wheel_size: { value: 17, unit: in, source: wpi-2009-mqp }
+  tire_size: { value: 25 in tall motocross tire, source: wpi-2009-mqp, note: Report tables also list Dunlop D756 110/100-18. }
+teams_used:
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp }
+sources: [wpi-2009-mqp]

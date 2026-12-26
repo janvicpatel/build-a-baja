@@ -1,0 +1,22 @@
+part: rear-brake
+name: Outboard rotor and caliper at each rear wheel (Cincinnati 2017)
+version_type: custom_mechanical
+summary: A real outboard rear setup. Two 8.25 in rear rotors and two calipers with 1.12 in pistons.
+specs:
+  layout: { value: Two outboard rear rotors, source: uc-2017-brakes-thesis, note: Rear rotors and calipers listed at quantity 2. }
+  rotor_diameter: { value: 209.6, unit: mm, source: uc-2017-brakes-thesis, note: 8.25 in }
+  caliper: { value: 1.12 in piston caliper (brand not stated), source: uc-2017-brakes-thesis }
+  weight: { value: 7.5, unit: lb, source: uc-2017-brakes-thesis, note: "2 rotors x 2.25 lb + 2 calipers x 1.5 lb." }
+cost:
+  value: { amount: 512, currency: USD, year: 2017 }
+  source: uc-2017-brakes-thesis
+  note: "2 rotors x $51 + 2 calipers x $205."
+teams_used:
+  - { team: University of Cincinnati, years: 2017, source: uc-2017-brakes-thesis }
+provides:
+  - { capability: brakes.rear, source: uc-2017-brakes-thesis }
+  - { capability: brakes.rear.outboard, source: uc-2017-brakes-thesis }
+  - { capability: brakes.caliper_count.rear_2, source: uc-2017-brakes-thesis }
+requires:
+  - { capability: hubs.rear.rotor_mount, guess: true, reason: Each rear hub must carry a rotor and caliper bracket. }
+sources: [uc-2017-brakes-thesis]

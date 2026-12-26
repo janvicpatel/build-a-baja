@@ -1,0 +1,10 @@
+part: extinguisher-mounts
+name: DV8 Off Road D-FIREX-MNT-DOR
+version_type: off_the_shelf
+summary: Approved bracket, mounted in the plane of the rear roll hoop on rule tabs, extinguisher held with metal hose clamps.
+specs:
+  count: { value: 1, source: baja-rules-2027, note: One on the car; spares off it. }
+  material: { value: DV8 bracket (also D-FIREX-MNT-S-DOR), source: baja-rules-2027, note: B.8.8.3 }
+provides:
+  - { capability: ergo.extinguisher_mount, source: baja-rules-2027 }
+sources: [baja-rules-2027]

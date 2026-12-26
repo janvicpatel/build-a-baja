@@ -1,0 +1,13 @@
+part: tie-rods
+name: 4130 tube tie rods with welded inserts (Oklahoma State 2024)
+version_type: custom_mechanical
+summary: 4130 tube with pressed-in, welded threaded inserts.
+specs:
+  material: { value: 4130 tube with welded inserts, source: osu-2024-front-suspension }
+  size: { value: Not stated, est: true, basis: Not in report text. }
+teams_used:
+  - { team: Oklahoma State University, years: 2023-2024, source: osu-2024-front-suspension }
+requires:
+  - { capability: steering.rack, guess: true }
+  - { capability: steering.knuckle.arm, guess: true }
+sources: [osu-2024-front-suspension]

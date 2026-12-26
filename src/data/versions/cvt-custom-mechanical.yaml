@@ -1,0 +1,18 @@
+part: primary-cvt
+name: Fully custom mechanical CVT (Cornell)
+version_type: custom_mechanical
+summary: >
+  Team-designed and team-built CVT. Cornell's drivetrain subteam designs and
+  manufactures its own CVT. Specs are not public on the team site.
+specs:
+  control: { value: Mechanical, est: true, basis: Assumed from "custom CVT" wording. Not confirmed. }
+manufacturing: { value: Designed and manufactured in-house, source: cornell-baja-site }
+teams_used:
+  - { team: Cornell University, years: current, source: cornell-baja-site }
+provides:
+  - { capability: cvt.primary, source: cornell-baja-site }
+requires:
+  - { capability: cvt.secondary, guess: true, reason: Assumed Cornell builds a matching secondary; any secondary for now. }
+sources: [cornell-baja-site]
+open_questions:
+  - Do you have a Cornell design report or contact for ratio range and weight?

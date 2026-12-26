@@ -1,0 +1,17 @@
+part: steering-rack
+name: Spur rack, 20T pinion, 14 in rack (NAU 2014)
+version_type: off_the_shelf
+summary: Off-the-shelf spur rack lengthened from 9 in to 14 in to tighten a 12 ft turning radius. Polaris steering gearbox 1823465 listed at $357.99 retail.
+specs:
+  brand: { value: Generic spur rack; Polaris gearbox 1823465 in parts list, source: nau-2014-team19-suspension }
+cost:
+  value: { amount: 357.99, currency: USD, year: 2014 }
+  source: nau-2014-team19-suspension
+  note: Retail price of the Polaris steering gearbox.
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+provides:
+  - { capability: steering.rack, source: nau-2014-team19-suspension }
+requires:
+  - { capability: steering.knuckle.arm, guess: true }
+sources: [nau-2014-team19-suspension]

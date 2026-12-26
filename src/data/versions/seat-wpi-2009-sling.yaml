@@ -1,0 +1,11 @@
+part: seat
+name: Carbon-kevlar sling seat (WPI 2009, now prohibited)
+version_type: custom_mechanical
+summary: Sling seat with an aluminum bolster. Sling and suspension seats are explicitly banned in the 2027 rules, so this fails tech today.
+specs:
+  material: { value: Carbon-kevlar sling with aluminum bolster, source: wpi-2009-mqp }
+teams_used:
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp }
+cons:
+  - { value: Sling seats are explicitly prohibited, source: baja-rules-2027, note: B.4.5.1.2 }
+sources: [wpi-2009-mqp, baja-rules-2027]

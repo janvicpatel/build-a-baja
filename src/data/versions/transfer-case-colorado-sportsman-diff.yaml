@@ -1,0 +1,13 @@
+part: transfer-case
+name: Polaris Sportsman diff as transfer case (CU Boulder 2021)
+version_type: oem_donor
+summary: Polaris Sportsman front differentials used both as the transfer case and as differentials, with switches for FWD, RWD or 4WD.
+specs:
+  engagement: { value: "Electric switch per diff (FWD, RWD, 4WD)", source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+provides:
+  - { capability: drivetrain.4wd.transfer, source: colorado-2021-whitepaper }
+requires:
+  - { capability: drivetrain.4wd.front_diff, source: colorado-2021-whitepaper }
+sources: [colorado-2021-whitepaper]

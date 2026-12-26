@@ -1,0 +1,9 @@
+part: reverse-alarm
+name: None (car has no reverse)
+version_type: generic_pattern
+summary: Forward-only cars don't need a reverse light or alarm.
+specs:
+  trigger: { value: Not fitted, source: baja-rules-2027, note: B.10.4.2 and B.10.4.3 apply to cars with a reverse gear. }
+conflicts:
+  - { capability: gearbox.reverse, source: baja-rules-2027, reason: A car with reverse must have the alarm and light. }
+sources: [baja-rules-2027]

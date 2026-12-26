@@ -1,0 +1,12 @@
+part: shocks
+name: Fox Podium X RZR 800 coilovers (NAU 2014)
+version_type: oem_donor
+summary: Fox coilovers from a Polaris RZR 800. 160 lb/in main spring with a 60 lb/in tender in front, 210 lb/in main spring in the rear.
+specs:
+  brand: { value: Fox Podium X (RZR 800), source: nau-2014-team19-suspension }
+  spring_rate: { value: 160, unit: lb/in, source: nau-2014-team19-suspension, note: Front main. Rear main is 210 lb/in. Front tender 60 lb/in. }
+teams_used:
+  - { team: Northern Arizona University, years: 2013-2014, source: nau-2014-team19-suspension }
+provides:
+  - { capability: susp.shock_mount.coilover, source: nau-2014-team19-suspension }
+sources: [nau-2014-team19-suspension]

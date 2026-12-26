@@ -1,0 +1,340 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCatalog, toClientCatalog } from '../../lib/catalog.js';
+const cat = await loadCatalog();
+const client = toClientCatalog(cat);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const teams = Object.entries(cat.subteams).sort(([, a], [, b]) => a.order - b.order);
+const withVersions = new Set(Object.values(client.versions).map((v) => v.part));
+const partsBy = (t) => Object.entries(client.parts)
+  .filter(([, p]) => p.primary_subteam === t)
+  .sort(([a, x], [b, y]) => Number(withVersions.has(b)) - Number(withVersions.has(a)) || x.name.localeCompare(y.name));
+---
+<Base title="Your designs">
+  <p class="eyebrow">Your designs</p>
+  <h1>Your designs</h1>
+  <p class="lede muted">Describe a part your team designed: what it does, what it needs from the rest of the car, and its key numbers. The site checks it against your build in <a href={`${base}/build/`}>Build a car</a> and tells you exactly what to change.</p>
+  <p class="private-note"><b>Private:</b> designs are saved only in this browser. Nothing is uploaded or shared. To share with teammates, use <b>Export</b> and send them the file.</p>
+
+  <div class="build-layout">
+    <div>
+      <div id="list-wrap">
+        <div id="list"></div>
+        <div class="actions wrap">
+          <button class="btn primary" id="new" type="button">+ New design</button>
+          <button class="btn" id="export" type="button">Export</button>
+          <label class="btn" for="import">Import<input id="import" type="file" accept="application/json,.json" hidden /></label>
+        </div>
+        <p class="small muted" id="io-msg" aria-live="polite"></p>
+      </div>
+
+      <form id="editor" hidden>
+        <h2 id="editor-title">New design</h2>
+
+        <div class="field">
+          <label for="part">Part type</label>
+          <select id="part" required>
+            <option value="">Choose a part type…</option>
+            {teams.map(([t, team]) => (
+              <optgroup label={team.name}>
+                {partsBy(t).map(([pid, p]) => <option value={pid}>{p.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+
+        <div id="rest" hidden>
+          <div class="field">
+            <label for="start">Start from a catalogued version <span class="muted">(optional)</span></label>
+            <select id="start"><option value="">Start blank</option></select>
+            <p class="small muted">Copies its specs and rules, so you only change what's different about yours.</p>
+          </div>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" maxlength="120" placeholder="e.g. 2027 two-stage gearbox" required />
+          </div>
+
+          <div class="field">
+            <label for="summary">How it works</label>
+            <textarea id="summary" rows="3" maxlength="4000" placeholder="Short description for your team. Stays in this browser."></textarea>
+          </div>
+
+          <fieldset>
+            <legend>Key numbers</legend>
+            <p class="small muted">Fields marked <span class="chip math">math</span> are used in the calculations.</p>
+            <div id="specs"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Provides</legend>
+            <p class="small muted">What your design gives the rest of the car.</p>
+            <div id="caps-provides"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Needs from other parts</legend>
+            <p class="small muted">What has to be somewhere else in the car for your design to work.</p>
+            <div id="caps-requires"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Doesn't work with</legend>
+            <p class="small muted">Things that must not be in the car with your design.</p>
+            <div id="caps-conflicts"></div>
+          </fieldset>
+
+          <div class="actions wrap">
+            <button class="btn primary" id="save" type="submit">Save</button>
+            <button class="btn" id="use" type="button">Save and use in my build</button>
+            <button class="btn" id="cancel" type="button">Cancel</button>
+            <button class="btn danger" id="delete" type="button" hidden>Delete</button>
+          </div>
+          <p class="small muted" id="save-msg" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+
+    <div class="build-side">
+      <div id="feedback" aria-live="polite">
+        <div class="result"><h3>Feedback</h3><p class="muted">Start a new design, or open one of yours, to see how it fits with the rest of your car.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <nav hidden id="teamlinks">{Object.keys(cat.subteams).map((t) => <a data-team={t} href={`${base}/build/${t}/`}>{t}</a>)}</nav>
+  <script id="catalog" type="application/json" set:html={JSON.stringify(client)} />
+  <script>
+    import { loadCustom, saveCustom, newCustomId, withCustom, clean, parseImport } from '../../lib/custom.js';
+    import { designFeedback, specFieldsFor, usualCapabilities } from '../../lib/feedback.js';
+    import { loadBuild, saveBuild } from '../../lib/buildstate.js';
+    import { stepsHtml } from '../../lib/fixview.js';
+
+    const baseCatalog = JSON.parse(document.getElementById('catalog').textContent);
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const $ = (id) => document.getElementById(id);
+    const teamLink = (t) => document.querySelector(`#teamlinks [data-team="${t}"]`)?.getAttribute('href');
+    const KINDS = ['provides', 'requires', 'conflicts'];
+
+    let custom = loadCustom();
+    let editing = null; // id being edited, or null for a new one
+
+    // ---------- list ----------
+    function renderList() {
+      const entries = Object.entries(custom.versions);
+      const picks = loadBuild().picks;
+      $('list').innerHTML = entries.length
+        ? `<ul class="design-list">${entries.map(([id, v]) => `
+            <li><button type="button" class="design" data-open="${esc(id)}">
+              <span class="design-name">${esc(v.name)}</span>
+              <span class="meta">${esc(baseCatalog.parts[v.part]?.name ?? v.part)}${picks[v.part] === id ? ' · in your build' : ''}</span>
+            </button></li>`).join('')}</ul>`
+        : '<p class="muted">No designs yet.</p>';
+    }
+    $('list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-open]');
+      if (b) openEditor(b.dataset.open);
+    });
+
+    // ---------- editor ----------
+    function capList(kind, part, checked) {
+      const usual = usualCapabilities(baseCatalog, part)[kind];
+      const caps = Object.entries(baseCatalog.capabilities);
+      const box = (c, cap) => `<label class="cap"><input type="checkbox" name="${kind}" value="${esc(c)}"${checked.has(c) ? ' checked' : ''} />
+        <span>${esc(cap.label ?? c)}${cap.description ? `<span class="cap-desc">${esc(cap.description)}</span>` : ''}</span></label>`;
+      const top = caps.filter(([c]) => usual.has(c) || checked.has(c));
+      const rest = caps.filter(([c]) => !usual.has(c) && !checked.has(c));
+      const bySub = {};
+      for (const [c, cap] of rest) (bySub[cap.subteam ?? 'other'] ??= []).push([c, cap]);
+      return (top.length ? `<div class="caps">${top.map(([c, cap]) => box(c, cap)).join('')}</div>` : '<p class="small muted">Nothing usual for this part type.</p>') +
+        `<details class="more-caps"><summary class="small">More (${rest.length})</summary>${Object.entries(bySub).map(([t, xs]) =>
+          `<p class="small cap-group">${esc(baseCatalog.subteams[t]?.name ?? t)}</p><div class="caps">${xs.map(([c, cap]) => box(c, cap)).join('')}</div>`).join('')}</details>`;
+    }
+
+    function specInputs(part, specs) {
+      return specFieldsFor(baseCatalog, part).map((f) => {
+        const val = specs[f.key]?.value;
+        const tag = f.usedInMath ? ' <span class="chip math">math</span>' : '';
+        const unit = f.unit ? `<span class="unit">${esc(f.unit)}</span>` : '';
+        if (f.range) {
+          const lo = val && typeof val === 'object' ? val.min : '';
+          const hi = val && typeof val === 'object' ? val.max : '';
+          return `<div class="spec"><label>${esc(f.label)}${tag}</label><div class="spec-in">
+            <input type="number" step="any" data-spec="${esc(f.key)}" data-bound="min" value="${esc(lo)}" placeholder="min" aria-label="${esc(f.label)} min" />
+            <span class="muted">to</span>
+            <input type="number" step="any" data-spec="${esc(f.key)}" data-bound="max" value="${esc(hi)}" placeholder="max" aria-label="${esc(f.label)} max" />${unit}</div></div>`;
+        }
+        const numeric = Boolean(f.unit) || typeof val === 'number';
+        return `<div class="spec"><label for="spec-${esc(f.key)}">${esc(f.label)}${tag}</label><div class="spec-in">
+          <input id="spec-${esc(f.key)}" type="${numeric ? 'number' : 'text'}" ${numeric ? 'step="any"' : ''} data-spec="${esc(f.key)}" data-unit="${esc(f.unit ?? '')}" value="${esc(typeof val === 'object' ? '' : val)}" />${unit}</div></div>`;
+      }).join('') || '<p class="small muted">No key numbers listed for this part type yet.</p>';
+    }
+
+    function fillFrom(part, v) {
+      $('specs').innerHTML = specInputs(part, v?.specs ?? {});
+      for (const k of KINDS) {
+        const checked = new Set((v?.[k] ?? []).flatMap((r) => r.anyOf ?? [r.capability]));
+        $(`caps-${k}`).innerHTML = capList(k, part, checked);
+      }
+    }
+
+    function setPart(part, v = null) {
+      $('rest').hidden = !part;
+      if (!part) return;
+      const own = Object.entries(baseCatalog.versions).filter(([, x]) => x.part === part);
+      $('start').innerHTML = '<option value="">Start blank</option>' + own.map(([id, x]) => `<option value="${esc(id)}">${esc(x.name)}</option>`).join('');
+      fillFrom(part, v);
+    }
+
+    function openEditor(id = null) {
+      editing = id;
+      const v = id ? custom.versions[id] : null;
+      $('editor').hidden = false;
+      $('list-wrap').hidden = true;
+      $('editor-title').textContent = v ? 'Edit design' : 'New design';
+      $('part').value = v?.part ?? '';
+      $('part').disabled = Boolean(v);
+      $('name').value = v?.name ?? '';
+      $('summary').value = v?.summary ?? '';
+      $('delete').hidden = !v;
+      $('delete').textContent = 'Delete';
+      $('save-msg').textContent = '';
+      setPart(v?.part ?? '', v);
+      renderFeedback();
+      $('editor').scrollIntoView({ block: 'start' });
+    }
+
+    function closeEditor() {
+      editing = null;
+      $('editor').hidden = true;
+      $('list-wrap').hidden = false;
+      renderList();
+      renderFeedback();
+    }
+
+    // Read the form into a design.
+    function draft() {
+      const part = $('part').value;
+      if (!part) return null;
+      const specs = {};
+      for (const inp of $('specs').querySelectorAll('[data-spec]')) {
+        const key = inp.dataset.spec;
+        const f = baseCatalog.parts[part].spec_fields?.find((x) => x.key === key);
+        if (inp.dataset.bound) {
+          const n = inp.value === '' ? null : Number(inp.value);
+          if (n === null || Number.isNaN(n)) continue;
+          specs[key] ??= { value: {}, unit: f?.unit };
+          specs[key].value[inp.dataset.bound] = n;
+        } else if (inp.value !== '') {
+          specs[key] = { value: inp.type === 'number' ? Number(inp.value) : inp.value, unit: inp.dataset.unit || undefined };
+        }
+      }
+      const caps = (k) => [...$(`caps-${k}`).querySelectorAll('input:checked')].map((i) => ({ capability: i.value }));
+      return clean({
+        part, name: $('name').value.trim() || 'Untitled design', summary: $('summary').value,
+        specs, provides: caps('provides'), requires: caps('requires'), conflicts: caps('conflicts'),
+        updated: new Date().toISOString(),
+      });
+    }
+
+    $('part').addEventListener('change', () => { setPart($('part').value); renderFeedback(); });
+    $('start').addEventListener('change', () => {
+      const src = baseCatalog.versions[$('start').value];
+      fillFrom($('part').value, src ?? null);
+      if (src && !$('name').value) $('name').value = `Our version of ${src.name}`;
+      renderFeedback();
+    });
+    $('editor').addEventListener('input', (e) => { if (e.target.id !== 'part' && e.target.id !== 'start') renderFeedback(); });
+    $('editor').addEventListener('change', (e) => { if (e.target.type === 'checkbox') renderFeedback(); });
+
+    function save(useIt) {
+      const d = draft();
+      if (!d) { $('save-msg').textContent = 'Choose a part type first.'; return; }
+      const id = editing ?? newCustomId();
+      custom.versions[id] = d;
+      saveCustom(custom);
+      editing = id;
+      if (useIt) {
+        const st = loadBuild();
+        st.picks[d.part] = id;
+        st.order = [...(st.order ?? []).filter((p) => p !== d.part), d.part];
+        saveBuild(st);
+      }
+      $('editor-title').textContent = 'Edit design';
+      $('part').disabled = true;
+      $('delete').hidden = false;
+      const team = baseCatalog.parts[d.part].primary_subteam;
+      $('save-msg').innerHTML = useIt
+        ? `Saved “${esc(d.name)}” and put it in your build. <a href="${teamLink(team)}">Open ${esc(baseCatalog.subteams[team]?.name)} in Build a car →</a>`
+        : `Saved “${esc(d.name)}”.`;
+      renderList();
+      renderFeedback();
+    }
+    $('editor').addEventListener('submit', (e) => { e.preventDefault(); save(false); });
+    $('use').addEventListener('click', () => save(true));
+    $('cancel').addEventListener('click', closeEditor);
+    $('delete').addEventListener('click', () => {
+      const btn = $('delete');
+      if (btn.dataset.armed !== '1') { btn.dataset.armed = '1'; btn.textContent = 'Click again to delete'; return; }
+      btn.dataset.armed = '';
+      const v = custom.versions[editing];
+      delete custom.versions[editing];
+      saveCustom(custom);
+      const st = loadBuild();
+      if (v && st.picks[v.part] === editing) { delete st.picks[v.part]; saveBuild(st); }
+      closeEditor();
+      $('io-msg').textContent = `Deleted “${v?.name ?? 'design'}”.`;
+    });
+
+    // ---------- feedback ----------
+    const ICON = { bad: '⚠', warn: '!', ok: '✓', info: 'i' };
+    function renderFeedback() {
+      const d = !$('editor').hidden && draft();
+      if (!d) {
+        $('feedback').innerHTML = '<div class="result"><h3>Feedback</h3><p class="muted">Start a new design, or open one of yours, to see how it fits with the rest of your car.</p></div>';
+        return;
+      }
+      const id = editing ?? 'custom-draft';
+      const catalog = withCustom(baseCatalog, { versions: { ...custom.versions, [id]: d } });
+      const st = loadBuild();
+      const fb = designFeedback(catalog, st.picks, id, st.order);
+      const bad = fb.items.some((i) => i.level === 'bad');
+      const n = Object.keys(st.picks).filter((p) => p !== d.part).length;
+      const items = fb.items.map((i) => `<li class="fb fb-${i.level}"><span class="fb-icon">${ICON[i.level]}</span><div>
+        <div class="fb-title">${esc(i.title)}</div>${i.detail ? `<div class="fix-why">${esc(i.detail)}</div>` : ''}
+        ${i.fixes?.length ? `<ul class="fb-fixes">${i.fixes.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div></li>`).join('');
+      const steps = fb.steps.length
+        ? `<h4>Other changes your build needs, keeping your design</h4>${stepsHtml(fb.steps, catalog, { linkFor: teamLink })}` : '';
+      $('feedback').innerHTML = `<div class="result ${bad ? 'bad' : 'ok'}"><h3>Feedback on ${esc(d.name)}</h3>
+        <p class="small muted">Checked against your build in Build a car (${n} other part${n === 1 ? '' : 's'} chosen), with this design as your ${esc(baseCatalog.parts[d.part].name)}.</p>
+        <ul class="fb-list">${items}</ul>${steps}</div>`;
+    }
+
+    // ---------- export / import ----------
+    $('new').addEventListener('click', () => openEditor(null));
+    $('export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ format: 'build-a-baja-designs', version: 1, versions: custom.versions }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'build-a-baja-designs.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    $('import').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const added = parseImport(await file.text(), baseCatalog);
+        Object.assign(custom.versions, added);
+        saveCustom(custom);
+        $('io-msg').textContent = `Imported ${Object.keys(added).length} design${Object.keys(added).length === 1 ? '' : 's'}.`;
+      } catch {
+        $('io-msg').textContent = 'That file isn’t a designs export.';
+      }
+      e.target.value = '';
+      renderList();
+    });
+
+    renderList();
+    const open = decodeURIComponent(location.hash.slice(1));
+    if (open && custom.versions[open]) openEditor(open);
+  </script>
+</Base>

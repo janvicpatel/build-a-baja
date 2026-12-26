@@ -1,0 +1,12 @@
+part: knuckles
+name: Fabricated 4130 sheet knuckle (WPI 2009)
+version_type: custom_mechanical
+summary: Camber-inducing knuckle that switched from 6061-T6 aluminum to welded AISI 4130 sheet steel.
+specs:
+  material: { value: AISI 4130 sheet steel, source: wpi-2009-mqp, note: Replaced 6061-T6. }
+  manufacturing: { value: Cut and welded sheet, est: true, basis: Usual for sheet steel knuckles; not stated in the visible text. }
+teams_used:
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp }
+provides:
+  - { capability: steering.knuckle.arm, guess: true }
+sources: [wpi-2009-mqp]

@@ -1,0 +1,9 @@
+part: throttle-linkage
+name: Aircraft-style push-pull cable
+version_type: generic_pattern
+summary: Cable that works in tension and compression, so the pedal can drive the throttle both ways.
+specs:
+  type: { value: Push-pull (aircraft style) cable, source: baja-rules-2027, note: B.7.2.3 }
+cons:
+  - { value: "Throttle-by-wire is prohibited, so this must stay mechanical", source: baja-rules-2027, note: B.7.2 }
+sources: [baja-rules-2027]

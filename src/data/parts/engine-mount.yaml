@@ -1,0 +1,9 @@
+name: "Engine mount"
+primary_subteam: drivetrain
+subteams: [frame]
+description: "Plate and isolators that hold the engine to the frame and set the CVT center distance."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: isolation, label: "Isolation" }
+  - { key: weight, label: "Weight", unit: "lb" }

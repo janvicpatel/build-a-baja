@@ -1,0 +1,9 @@
+part: head-restraint
+name: Built into the seat back
+version_type: generic_pattern
+summary: Head restraint molded or bolted into the seat shell, which the rules allow.
+specs:
+  material: { value: Seat shell extension with foam, est: true, basis: General pattern. }
+requires:
+  - { capability: ergo.seat, source: baja-rules-2027, reason: "B.4.4 allows it integral to the seat." }
+sources: [baja-rules-2027]

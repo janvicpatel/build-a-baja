@@ -1,0 +1,9 @@
+name: "Fuel tank and lines"
+primary_subteam: drivetrain
+subteams: [ergo-composites, frame]
+description: "The fuel tank, mount, lines and splash shield. Shared with ergo (driver protection) and frame (mounting)."
+required_in_build: true
+spec_fields:
+  - { key: capacity, label: "Capacity", unit: "gal" }
+  - { key: material, label: "Material" }
+  - { key: weight, label: "Weight", unit: "lb" }

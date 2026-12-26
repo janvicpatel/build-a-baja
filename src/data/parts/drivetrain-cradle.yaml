@@ -1,0 +1,8 @@
+name: "Engine and gearbox cradle"
+primary_subteam: frame
+subteams: [drivetrain]
+description: "Rear frame section that carries the engine, CVT and gearbox."
+required_in_build: true
+spec_fields:
+  - { key: tube, label: "Tube size" }
+  - { key: weight, label: "Weight", unit: "lb" }

@@ -1,0 +1,70 @@
+# Sveltia CMS: a form editor at /admin that saves edits to GitHub.
+
+backend:
+  name: github
+  repo: janvicpatel/build-a-baja
+  branch: main
+  open_authoring: true       # people without write access propose edits as pull requests
+publish_mode: editorial_workflow  # every edit becomes a pull request for review
+
+media_folder: public/diagrams
+public_folder: /diagrams
+
+collections:
+  - name: sources
+    label: Sources
+    folder: src/data/sources
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: kind, label: Kind, widget: select, options: [team_report, team_website, capstone_report, presentation, rulebook, vendor, paper, forum, interview, other] }
+      - { name: publisher, label: Publisher (team, school or company), widget: string }
+      - { name: url, label: Link, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - { name: accessed, label: Date accessed, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: credits, label: Credits, widget: list, required: false }
+      - { name: note, label: Note, widget: text, required: false }
+  - name: versions
+    label: Part versions
+    folder: src/data/versions
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    summary: '{{name}} ({{part}})'
+    fields:
+      - { name: part, label: Part, widget: relation, collection: parts, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+      - { name: name, label: Name, widget: string }
+      - { name: version_type, label: Version type, widget: select, options: [off_the_shelf, off_the_shelf_tuned, oem_donor, custom_mechanical, custom_electronic, generic_pattern] }
+      - { name: summary, label: Summary, widget: text }
+      - { name: diagram, label: Diagram, widget: image, required: false }
+      - { name: sources, label: Sources, widget: relation, collection: sources, value_field: '{{slug}}', search_fields: [title], display_fields: [title], multiple: true }
+      # Specs, costs, pros/cons and rules are nested sourced values; edit them in the
+      # YAML for now (the build will reject anything that doesn't match the schema).
+  - name: parts
+    label: Parts
+    folder: src/data/parts
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: primary_subteam, label: Owning subteam, widget: relation, collection: subteams, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+      - { name: subteams, label: Other subteams, widget: relation, collection: subteams, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true, required: false }
+      - { name: description, label: Description, widget: text }
+      - { name: required_in_build, label: Required in every build, widget: boolean }
+  - name: subteams
+    label: Subteams
+    folder: src/data/subteams
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: description, label: Description, widget: text }
+      - { name: order, label: Display order, widget: number, value_type: int }

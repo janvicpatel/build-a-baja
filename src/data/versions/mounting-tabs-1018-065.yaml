@@ -1,0 +1,10 @@
+part: mounting-tabs
+name: 0.065 in 1018 plate tabs (NAU 2015)
+version_type: custom_mechanical
+summary: Tabs cut from 12 x 6 x 0.065 in 1018 plate.
+specs:
+  material: { value: 1018 steel, source: nau-2015-frame-report }
+  thickness: { value: 0.065, unit: in, source: nau-2015-frame-report }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+sources: [nau-2015-frame-report]

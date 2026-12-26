@@ -1,0 +1,9 @@
+part: body-panels
+name: Aluminum sheet panels (NAU 2015)
+version_type: custom_mechanical
+summary: Metal body panels cut from aluminum sheet.
+specs:
+  material: { value: Aluminum sheet, source: nau-2015-frame-report }
+teams_used:
+  - { team: Northern Arizona University, years: 2015, source: nau-2015-frame-report }
+sources: [nau-2015-frame-report]

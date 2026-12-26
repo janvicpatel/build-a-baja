@@ -1,0 +1,31 @@
+part: primary-cvt
+name: CVTech-AAB 0600 drive / 5600 driven
+version_type: off_the_shelf
+summary: >
+  Long-time default Baja CVT pair. Wide ratio range but heavy.
+specs:
+  ratio_range:
+    value: { min: 0.45, max: 3.5 }
+    unit: ":1"
+    source: rochester-2017-drivetrain
+    note: NAU 2014 gives a low-speed ratio of 3.1 instead of 3.5. Sources disagree.
+  weight: { value: 22, unit: lb, source: rochester-2017-drivetrain }
+  control: { value: Mechanical flyweights, est: true, basis: Commercial flyweight CVT. Not stated in sources. }
+cost:
+  value: { amount: 580, currency: USD, year: 2014 }
+  source: nau-2014-team02-report
+  locator: Table 16
+teams_used:
+  - { team: University of Rochester, years: before 2016-2017, source: rochester-2017-drivetrain }
+  - { team: Northern Arizona University, years: 2014, source: nau-2014-team02-report }
+pros:
+  - { value: "Wide ratio range (to 0.45:1) for top speed", source: rochester-2017-drivetrain }
+cons:
+  - { value: "About 22 lb, heavier than a Gaged unit", source: rochester-2017-drivetrain }
+provides:
+  - { capability: cvt.primary, source: nau-2014-team02-report }
+requires:
+  - { capability: cvt.family.cvtech, source: nau-2014-team02-report, reason: Sold as a 0600 drive / 5600 driven pulley series. }
+sources: [rochester-2017-drivetrain, nau-2014-team02-report]
+open_questions:
+  - Is the low ratio 3.5 (Rochester) or 3.1 (NAU)? It may differ by model year.

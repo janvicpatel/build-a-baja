@@ -1,0 +1,15 @@
+part: front-diff
+name: Kawasaki Brute Force diff (Utah 2025)
+version_type: oem_donor
+summary: Kawasaki ATV front differential with adjustable slip clutches and an engage/disengage lever.
+specs:
+  donor: { value: Kawasaki Brute Force, source: utah-2025-powertrain-poster, note: Used front and rear. }
+  locking: { value: "Adjustable slip clutches, lever engage", source: utah-2025-powertrain-poster }
+teams_used:
+  - { team: University of Utah, years: 2025, source: utah-2025-powertrain-poster }
+provides:
+  - { capability: drivetrain.4wd.front_diff, source: utah-2025-powertrain-poster }
+requires:
+  - { capability: drivetrain.4wd.driveshaft, source: utah-2025-powertrain-poster }
+  - { capability: hubs.front.accepts_axle, guess: true }
+sources: [utah-2025-powertrain-poster]

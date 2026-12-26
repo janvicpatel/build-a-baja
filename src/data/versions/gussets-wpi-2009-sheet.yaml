@@ -1,0 +1,10 @@
+part: gussets
+name: Thin sheet gussets, 3 to 4 in (WPI 2009)
+version_type: custom_mechanical
+summary: Small sheet gussets 3 to 4 in long at frame joints.
+specs:
+  material: { value: Steel sheet, source: wpi-2009-mqp }
+  thickness: { value: 0.049, unit: in, source: wpi-2009-mqp, note: 0.0325 to 0.049 in. }
+teams_used:
+  - { team: Worcester Polytechnic Institute, years: 2008-2009, source: wpi-2009-mqp }
+sources: [wpi-2009-mqp]

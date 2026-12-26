@@ -1,0 +1,11 @@
+part: skid-plate
+name: Sponsor-made composite (NAU 2024)
+version_type: custom_mechanical
+summary: Composite skid plate supplied by a composites sponsor.
+specs:
+  material: { value: Composite, source: nau-2024-frame-poster }
+teams_used:
+  - { team: Northern Arizona University, years: 2023-2024, source: nau-2024-frame-poster }
+cons:
+  - { value: "Any part aft of the firewall must stop leaking fuel from reaching the cockpit", source: baja-rules-2027, note: B.8.6 }
+sources: [nau-2024-frame-poster, baja-rules-2027]

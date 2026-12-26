@@ -1,0 +1,9 @@
+name: "Knuckles / uprights"
+primary_subteam: suspension-steering
+subteams: [brakes]
+description: "Hold the hub, ball joints, tie rod and caliper at each wheel."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: manufacturing, label: "Manufacturing method" }
+  - { key: weight, label: "Weight", unit: "lb" }

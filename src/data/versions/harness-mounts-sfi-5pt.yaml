@@ -1,0 +1,10 @@
+part: harness-mounts
+name: SFI 16.1 5-point, 2 in webbing, on rule tabs
+version_type: generic_pattern
+summary: Five-point harness with one central lever buckle, mounted to tabs that match the bolt size.
+specs:
+  harness: { value: "SFI 16.1 5-point, 2 in webbing", source: baja-rules-2027, note: B.4.2 }
+  material: { value: Steel tabs per B.12.2, source: baja-rules-2027 }
+provides:
+  - { capability: ergo.harness, source: baja-rules-2027 }
+sources: [baja-rules-2027]

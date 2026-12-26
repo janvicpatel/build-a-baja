@@ -1,0 +1,18 @@
+part: data-acquisition
+name: Arduino Mega logger with strain gauges (CU Boulder 2021)
+version_type: custom_mechanical
+summary: Arduino-based logging with 350 ohm strain gauges and a brake pressure sensor in each circuit. The Uno was upgraded to a Mega with microSD storage for the roll rate test.
+specs:
+  logger: { value: Arduino Mega with microSD shield, source: colorado-2021-whitepaper }
+  sensors: { value: "350 ohm strain gauges, 2 brake pressure sensors", source: colorado-2021-whitepaper }
+teams_used:
+  - { team: University of Colorado Boulder, years: 2020-2021, source: colorado-2021-whitepaper }
+cost:
+  value: { amount: 80, currency: USD }
+  est: true
+  basis: Placeholder for board, shield and sensors.
+provides:
+  - { capability: electrical.cvt_sensors, guess: true, reason: "Could log engine and secondary speed for an eCVT, if extended." }
+requires:
+  - { capability: electrical.battery, guess: true }
+sources: [colorado-2021-whitepaper]

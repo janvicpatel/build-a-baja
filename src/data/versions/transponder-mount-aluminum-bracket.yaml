@@ -1,0 +1,9 @@
+part: transponder-mount
+name: Aluminum bracket for a MYLAPS MX transponder
+version_type: generic_pattern
+summary: Bolted aluminum bracket holding a MYLAPS Classic, Flex, X2 or TR2 MX transponder. Placement follows the table linked from the rules (bajasae.net/go/vehicleID).
+specs:
+  material: { value: Aluminum, est: true, basis: Common bracket material. }
+provides:
+  - { capability: electrical.transponder, source: baja-rules-2027 }
+sources: [baja-rules-2027]

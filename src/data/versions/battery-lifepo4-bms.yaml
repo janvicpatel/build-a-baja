@@ -1,0 +1,14 @@
+part: battery
+name: LiFePO4 pack with BMS
+version_type: generic_pattern
+summary: Lithium iron phosphate pack with a built-in BMS. The only lithium chemistry the rules let you charge from the alternator.
+specs:
+  chemistry: { value: LiFePO4 with integrated BMS, source: baja-rules-2027, note: B.10.1.1.6 }
+  capacity: { value: 6, unit: Ah, est: true, basis: Placeholder. }
+  weight: { value: 2, unit: lb, est: true, basis: Placeholder. }
+pros:
+  - { value: Lighter than lead-acid, est: true, basis: General property of LiFePO4. }
+provides:
+  - { capability: electrical.battery, source: baja-rules-2027 }
+  - { capability: electrical.actuator_power, guess: true, reason: Could also feed an eCVT actuator if sized for it. }
+sources: [baja-rules-2027]

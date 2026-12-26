@@ -1,0 +1,8 @@
+name: "Brake fluid reservoirs"
+primary_subteam: brakes
+subteams: []
+description: "Fluid reservoirs for each master cylinder, remote or integral."
+required_in_build: true
+spec_fields:
+  - { key: type, label: "Type" }
+  - { key: volume, label: "Volume", unit: "ml" }

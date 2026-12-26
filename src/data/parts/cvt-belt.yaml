@@ -1,0 +1,9 @@
+name: "CVT belt"
+primary_subteam: drivetrain
+subteams: []
+description: "The rubber belt between the primary and secondary. Width and length must match the pulley pair and center distance."
+required_in_build: true
+spec_fields:
+  - { key: part_number, label: "Part number" }
+  - { key: width, label: "Top width", unit: "mm" }
+  - { key: length, label: "Length", unit: "mm" }

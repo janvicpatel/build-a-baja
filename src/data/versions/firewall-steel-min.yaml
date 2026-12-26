@@ -1,0 +1,10 @@
+part: firewall
+name: Thin steel sheet at the rule minimum
+version_type: generic_pattern
+summary: Steel sheet at least 0.02 in thick. No large cutouts for CVT cooling; only grommeted holes for cables and lines.
+specs:
+  material: { value: Steel sheet, source: baja-rules-2027, note: B.8.3 }
+  thickness: { value: 0.02, unit: in, source: baja-rules-2027 }
+provides:
+  - { capability: ergo.firewall, source: baja-rules-2027 }
+sources: [baja-rules-2027]

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCatalog, refId } from '../../lib/catalog.js';
+
+export async function getStaticPaths() {
+  const { subteams } = await loadCatalog();
+  return Object.keys(subteams).map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const { subteams, parts, versions } = await loadCatalog();
+const team = subteams[id];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const list = Object.entries(parts)
+  .filter(([, p]) => refId(p.primary_subteam) === id || p.subteams.map(refId).includes(id))
+  .map(([pid, p]) => ({ pid, p, primary: refId(p.primary_subteam) === id, n: Object.values(versions).filter((v) => refId(v.part) === pid).length }))
+  .sort((a, b) => Number(b.primary) - Number(a.primary) || b.n - a.n);
+---
+<Base title={team.name}>
+  <p class="crumbs"><a href={`${base}/`}>Catalog</a> /</p>
+  <p class="eyebrow">Subteam</p>
+  <h1>{team.name}</h1>
+  <p class="lede muted">{team.description}</p>
+  {list.length === 0 && <p>No parts catalogued for this subteam yet.</p>}
+  <div class="grid">
+    {list.map(({ pid, p, primary, n }) => (
+      <a class="card" href={`${base}/parts/${pid}/`}>
+        <h3>{p.name}</h3>
+        <span class="tag">{n} version{n === 1 ? '' : 's'}</span>
+        {!primary && <span class="tag">owned by {subteams[refId(p.primary_subteam)]?.name}</span>}
+      </a>
+    ))}
+  </div>
+</Base>

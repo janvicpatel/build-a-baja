@@ -1,0 +1,8 @@
+part: padding
+name: SFI 45.2 foam sheet, 3/4 in
+version_type: off_the_shelf
+summary: Minimum seat insert, 3/4 in of SFI 45.2 foam over the whole seat bottom, held in place against sliding.
+specs:
+  material: { value: SFI 45.2 foam, source: baja-rules-2027, note: B.4.5.1.3 }
+  thickness: { value: 0.75, unit: in, source: baja-rules-2027 }
+sources: [baja-rules-2027]

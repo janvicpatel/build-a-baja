@@ -1,0 +1,32 @@
+part: primary-cvt
+name: Polaris P90 (PVT) via sponsorship
+version_type: oem_donor
+summary: >
+  Polaris drive and driven clutches offered to Baja teams through the Polaris
+  SAE sponsorship program, with recommended spring, weights and belts.
+specs:
+  ratio_range:
+    value: { min: 0.76, max: 3.83 }
+    unit: ":1"
+    source: polaris-baja-faq
+    note: Polaris says "near" these values.
+  weight:
+    value: 16.18
+    unit: lb
+    source: polaris-baja-faq
+    note: Drive about 7.18 lb plus driven about 9.0 lb.
+  center_distance: { value: 10, unit: in, source: polaris-baja-faq, note: "+/- 0.050 in" }
+  spring: { value: Drive spring 7041022 (black), source: polaris-baja-faq }
+  flyweight: { value: S94 weights 5631434, source: polaris-baja-faq }
+  control: { value: Mechanical flyweights, source: polaris-baja-faq }
+pros:
+  - { value: Documented part numbers for drive (1322920) and driven (1322845) clutches and belts, source: polaris-baja-faq }
+cons:
+  - { value: Heavier than the Gaged GX9 figure from Rochester, est: true, basis: 16.2 lb (Polaris) vs about 14 lb (Rochester). Not a like-for-like test. }
+provides:
+  - { capability: cvt.primary, source: polaris-baja-faq }
+requires:
+  - { capability: cvt.family.polaris, source: polaris-baja-faq, reason: Drive 1322920 pairs with driven 1322845 at 10 in center distance. }
+sources: [polaris-baja-faq]
+open_questions:
+  - Is the Polaris program still offering these parts, and at what cost?

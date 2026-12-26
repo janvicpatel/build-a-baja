@@ -1,0 +1,18 @@
+name: Primary CVT
+primary_subteam: drivetrain
+subteams: [electrical]   # electrical only for electronically controlled primaries
+description: >
+  The engine-side (drive) pulley of the CVT. Sets engagement and shift RPM
+  through flyweights, spring and ramp profile. Many commercial units are sold
+  as a matched primary and secondary pair.
+required_in_build: true
+spec_fields:
+  - { key: ratio_range, label: Ratio range (low to high), unit: ":1" }
+  - { key: weight, label: Weight, unit: lb }
+  - { key: engagement_rpm, label: Engagement RPM, unit: rpm }
+  - { key: shift_out_rpm, label: Full-shift RPM, unit: rpm }
+  - { key: center_distance, label: Center-to-center distance, unit: in }
+  - { key: flyweight, label: Flyweight mass/profile }
+  - { key: spring, label: Primary spring rate/preload }
+  - { key: ramp, label: Ramp angle/profile }
+  - { key: control, label: Control method }

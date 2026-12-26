@@ -1,0 +1,10 @@
+part: kill-switches
+name: Two Polaris 4015321 switches
+version_type: oem_donor
+summary: Approved Polaris kill switch, one on the left SIM in the cockpit and one on a tab off the right RRH for track workers.
+specs:
+  brand: { value: Polaris 4015321 (or 4019114), source: baja-rules-2027, note: B.10.3.2 }
+  count: { value: 2, source: baja-rules-2027, note: B.10.3.1 minimum }
+provides:
+  - { capability: electrical.kill_switches, source: baja-rules-2027 }
+sources: [baja-rules-2027]

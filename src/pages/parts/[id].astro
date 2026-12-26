@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceChip from '../../components/SourceChip.astro';
+import Schematic from '../../components/Schematic.astro';
+import { loadCatalog, refId, docScore, formatValue, versionTypeLabel } from '../../lib/catalog.js';
+
+export async function getStaticPaths() {
+  const { parts } = await loadCatalog();
+  return Object.keys(parts).map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const { parts, versions, subteams } = await loadCatalog();
+const part = parts[id];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const owner = refId(part.primary_subteam);
+// Best-documented versions first.
+const list = Object.entries(versions)
+  .filter(([, v]) => refId(v.part) === id)
+  .sort(([, a], [, b]) => docScore(b) - docScore(a));
+const highlight = part.spec_fields.slice(0, 2);
+---
+<Base title={part.name}>
+  <p class="crumbs"><a href={`${base}/`}>Catalog</a> / <a href={`${base}/subteams/${owner}/`}>{subteams[owner].name}</a> /</p>
+  <p class="eyebrow">Part · {subteams[owner].name}</p>
+  <h1>{part.name}</h1>
+  <p class="lede">{part.description}</p>
+  <p>
+    <span class="tag">Owner: {subteams[owner].name}</span>
+    {part.subteams.map((s) => <span class="tag">Also: {subteams[refId(s)]?.name}</span>)}
+    {part.required_in_build && <span class="tag">Required in every build</span>}
+  </p>
+  <h2>Documented versions</h2>
+  {list.length ? <p class="muted">Sorted with the best-documented first.</p> : <p class="result warn">No versions catalogued yet. Research is in progress.</p>}
+  <div class="grid">
+    {list.map(([vid, v]) => (
+      <a class="card" href={`${base}/versions/${vid}/`}>
+        <Schematic id={vid} small />
+        <span class="tag">{versionTypeLabel[v.version_type]}</span>
+        <h3>{v.name}</h3>
+        {highlight.map((f) => v.specs[f.key] && (
+          <div class="muted">{f.label}: {formatValue(v.specs[f.key])}<SourceChip value={v.specs[f.key]} plain /></div>
+        ))}
+        {v.cost && <div class="muted">Cost: {formatValue(v.cost)}<SourceChip value={v.cost} plain /></div>}
+      </a>
+    ))}
+  </div>
+</Base>

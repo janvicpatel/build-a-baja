@@ -1,0 +1,8 @@
+name: "Mounting tabs"
+primary_subteam: frame
+subteams: []
+description: "Tabs welded to the frame for every bolted part."
+required_in_build: true
+spec_fields:
+  - { key: material, label: "Material" }
+  - { key: thickness, label: "Thickness", unit: "in" }

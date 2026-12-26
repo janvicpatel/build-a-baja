@@ -1,0 +1,14 @@
+part: front-diff
+name: Polaris Ranger cable-lock diff 1341442
+version_type: oem_donor
+summary: Polaris front differential with a cable lock, offered through the Polaris Baja program.
+specs:
+  donor: { value: "Polaris Ranger, part 1341442", source: polaris-baja-faq }
+  locking: { value: Cable lock, source: polaris-baja-faq }
+  weight: { value: 30, unit: lb, source: polaris-baja-faq, note: Filled with oil. }
+provides:
+  - { capability: drivetrain.4wd.front_diff, source: polaris-baja-faq }
+requires:
+  - { capability: drivetrain.4wd.driveshaft, guess: true }
+  - { capability: hubs.front.accepts_axle, guess: true, reason: Front wheels must be driven. }
+sources: [polaris-baja-faq]
